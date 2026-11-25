@@ -74,11 +74,11 @@ const AtumLogin = () => {
                                         <Image src={loginLogo} alt="" loading="eager" decoding="async" />
                                     </div>
                                 </CardHeader>
-                                <CardContent>
+                                <CardContent className="mb-(--card-spacing) space-y-6">
                                     <div className="login_message">
                                         <JInclude type="message" />
                                     </div>
-                                    <div className="flex h-full items-center justify-center">
+                                    <div className="flex items-center justify-center">
                                         <div className="login w-full">
                                             <JInclude type="component" />
                                         </div>

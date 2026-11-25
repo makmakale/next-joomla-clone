@@ -77,6 +77,6 @@ async function getComponent(name: string, query: Map<string, string>) {
         }
 
         default:
-            return null;
+            return () => null;
     }
 }
