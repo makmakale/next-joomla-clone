@@ -1,6 +1,11 @@
 'use server';
 
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+
 import * as orm from 'drizzle-orm';
+
+import type { Credentials, LoginAttributes } from '@/cms/administrator/components/com_login';
 
 import { db, extensionsTable, modulesTable } from '@/libraries/services/database';
 
@@ -37,5 +42,16 @@ export async function _load(moduleName: string) {
         return loader();
     } catch {
         return [];
+    }
+}
+
+export async function login(credentials: Credentials, options: LoginAttributes) {
+    console.log('SERVER:Login', credentials, options);
+    const pathname = (await headers()).get('x-pathname') ?? '/';
+
+    if (credentials.returnUrl) {
+        redirect(credentials.returnUrl);
+    } else {
+        redirect(pathname);
     }
 }

@@ -7,6 +7,9 @@ import { createContext, use } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 
+import type { Credentials, LoginAttributes } from '@/cms/administrator/components/com_login';
+import { login } from '@/cms/administrator/components/com_login';
+
 import { getConfiguration } from '@/libraries/services/configuration';
 import type { AppInputType } from '@/libraries/src/Application';
 import { getModuleList } from '@/libraries/src/Module';
@@ -40,12 +43,27 @@ const useContextValue = (props: ApplicationProps) => {
         queryFn: () => getModuleList(props.clientId),
     });
 
+    const _login = async (credentials: Credentials, options: LoginAttributes) => {
+        try {
+            await login(credentials, options);
+
+            return {
+                success: true,
+            };
+        } catch {
+            return {
+                success: false,
+            };
+        }
+    };
+
     return {
         ...props,
         config: config!,
         getInput: () => new Map(Object.entries(input)),
         changeInput,
         modules,
+        login: _login,
     };
 };
 
