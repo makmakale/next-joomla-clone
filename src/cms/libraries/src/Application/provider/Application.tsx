@@ -1,17 +1,13 @@
 'use client';
 
 import type { PropsWithChildren } from 'react';
-import { useCallback } from 'react';
-import { useState } from 'react';
 import { createContext, use } from 'react';
-
-import { useSearchParams } from 'next/navigation';
 
 import type { Credentials, LoginAttributes } from '@/cms/administrator/components/com_login';
 import { login } from '@/cms/administrator/components/com_login';
 
 import { getConfiguration } from '@/libraries/services/configuration';
-import type { AppInputType } from '@/libraries/src/Application';
+import { useRegistry } from '@/libraries/src/HTML/Registry';
 import { getModuleList } from '@/libraries/src/Module';
 import { TanstackQuery } from '@/libraries/vendor/wrappers';
 
@@ -20,23 +16,16 @@ import { useQuery } from '@tanstack/react-query';
 interface ApplicationProps {
     clientId: number;
     name: string;
+    initialQuery?: Record<string, unknown>;
 }
 
-const useContextValue = (props: ApplicationProps) => {
+const useContextValue = ({ initialQuery, ...props }: ApplicationProps) => {
     const { data: config } = useQuery({
         queryKey: ['get_config'],
         queryFn: getConfiguration,
     });
 
-    const searchParams = useSearchParams();
-    const [input, setInput] = useState<AppInputType>({
-        layout: 'default',
-        ...Object.fromEntries(searchParams.entries()),
-    });
-
-    const changeInput = useCallback((key: string, val: unknown) => {
-        setInput(prev => ({ ...prev, [key]: val }));
-    }, []);
+    const registry = useRegistry(initialQuery);
 
     const { data: modules = [] } = useQuery({
         queryKey: ['get_client_modules', props.clientId],
@@ -60,8 +49,7 @@ const useContextValue = (props: ApplicationProps) => {
     return {
         ...props,
         config: config!,
-        getInput: () => new Map(Object.entries(input)),
-        changeInput,
+        ...registry,
         modules,
         login: _login,
     };

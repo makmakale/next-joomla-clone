@@ -10,4 +10,5 @@ export interface LanguageProps {
     locale: Locale;
     metadata: LocaleMetadata | undefined;
     messages: Messages;
+    storageKey?: string;
 }

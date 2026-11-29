@@ -17,10 +17,8 @@ export async function getLocaleFromHeaders() {
     return tags[0] ?? 'en-GB';
 }
 
-export const getLocale = async (clientName?: string): Promise<string> => {
-    const name = clientName ?? (await getClientName());
-
-    return (await cookies()).get(`web.locale.${name}`)?.value ?? (await getLocaleFromHeaders());
+export const getLocale = async (storageKey: string): Promise<string> => {
+    return (await cookies()).get(storageKey)?.value ?? (await getLocaleFromHeaders());
 };
 
 export const setLocaleAsync = async (clientName: string, value: string): Promise<void> => {

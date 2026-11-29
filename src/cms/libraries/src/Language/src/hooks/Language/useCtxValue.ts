@@ -6,7 +6,7 @@ import { useApplication } from '@/libraries/src/Application';
 import type { LanguageProps } from '@/libraries/src/Language';
 import { setLocaleAsync } from '@/libraries/src/Language';
 
-export const useCtxValue = ({ locale, messages, metadata }: LanguageProps) => {
+export const useCtxValue = ({ locale, messages, metadata, storageKey }: LanguageProps) => {
     const { name } = useApplication();
 
     useLayoutEffect(() => {
@@ -20,9 +20,9 @@ export const useCtxValue = ({ locale, messages, metadata }: LanguageProps) => {
     const changeLang = useCallback(
         (lang: string) => {
             document.documentElement.lang = lang.toLowerCase();
-            setLocaleAsync(name, lang);
+            setLocaleAsync(storageKey ?? `web.locale.${name}`, lang);
         },
-        [name],
+        [name, storageKey],
     );
 
     return { locale, changeLang, messages, metadata };

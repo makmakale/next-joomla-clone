@@ -1,10 +1,10 @@
 'use client';
 
+import type { PropsWithChildren } from 'react';
 import { createContext, use } from 'react';
 
 import { useCtxValue } from '@/cms/installation';
 import type { InstallApplicationProps } from '@/cms/installation';
-import InstallWizard from '@/cms/installation/template';
 
 const InstallationContext = createContext<ReturnType<typeof useCtxValue> | null>(null);
 
@@ -15,8 +15,8 @@ export const useInstallationContext = () => {
     return context;
 };
 
-export function InstallProvider(props: InstallApplicationProps) {
+export function InstallProvider({ children, ...props }: PropsWithChildren<InstallApplicationProps>) {
     const value = useCtxValue(props);
 
-    return <InstallationContext.Provider value={value}><InstallWizard /></InstallationContext.Provider>;
+    return <InstallationContext.Provider value={value}>{children}</InstallationContext.Provider>;
 }
