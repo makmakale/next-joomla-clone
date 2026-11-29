@@ -11,4 +11,4 @@ export const generateMetadata = async (): Promise<Metadata> => {
     };
 };
 
-export default () => <AdministratorApplication />;
+export default (props: PageProps<'/administrator'>) => <AdministratorApplication {...props} />;
