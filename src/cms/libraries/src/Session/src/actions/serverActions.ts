@@ -28,3 +28,9 @@ export const getAdminSession = async () => {
 
     return await decrypt(cookie);
 };
+
+export const getSiteSession = async () => {
+    const cookie = (await cookies()).get('web.session.site')?.value;
+
+    return await decrypt(cookie);
+};

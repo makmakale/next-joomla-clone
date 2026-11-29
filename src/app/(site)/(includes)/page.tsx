@@ -11,4 +11,4 @@ export async function generateMetadata(props: PageProps<'/'>, parent: ResolvingM
     };
 }
 
-export default () => <SiteApplication />;
+export default (props: PageProps<'/'>) => <SiteApplication {...props} />;

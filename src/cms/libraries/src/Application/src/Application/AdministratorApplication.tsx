@@ -8,7 +8,7 @@ import { ThemeProvider } from '@/libraries/vendor/wrappers';
 
 import { Application } from '../../provider/Application';
 
-export async function AdministratorApplication({ searchParams }: PageProps<'/installation'>) {
+export async function AdministratorApplication({ searchParams }: PageProps<'/administrator'>) {
     const query = await searchParams;
     const option = (query.option as string) ?? 'com_cpanel';
     const view = query.view ?? option.replace('com_', '');
