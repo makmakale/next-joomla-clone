@@ -29,11 +29,15 @@ import { NoInternet } from './noInternet';
 
 const InstallAdditionalLanguages = () => {
     const {
+        additionalLanguages,
         removeModel: { step, goToStep },
-        languageModel: { items, installLanguages },
+        languageModel: { installLanguages },
     } = useInstallationContext();
 
-    const rows = useMemo(() => items.filter(item => new RegExp(/^pkg_([a-z]{2,3}-[A-Z]{2})$/).test(item.element)), [items]);
+    const rows = useMemo(
+        () => additionalLanguages.filter(item => new RegExp(/^pkg_([a-z]{2,3}-[A-Z]{2})$/).test(item.element)),
+        [additionalLanguages],
+    );
 
     const [selectedRows, setSelectedRows] = useState<Set<number>>(new Set());
 
@@ -57,7 +61,7 @@ const InstallAdditionalLanguages = () => {
             </CardHeader>
 
             <CardContent>
-                {!items.length ? (
+                {!additionalLanguages.length ? (
                     <NoInternet />
                 ) : (
                     <Table className="caption-top">

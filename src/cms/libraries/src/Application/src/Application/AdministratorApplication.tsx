@@ -1,8 +1,8 @@
 'use server';
 
-import { AdministratorProvider } from '@/libraries/src/Application/src/Provider/AdministratorProvider';
-import { Language, getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
-import { SessionProvider, getAdminSession } from '@/libraries/src/Session';
+import { AdministratorProvider } from '@/libraries/src/Application';
+import { getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
+import { getAdminSession } from '@/libraries/src/Session';
 import { TemplateProvider, getAdminTemplate } from '@/libraries/src/Template';
 import { ThemeProvider } from '@/libraries/vendor/wrappers';
 
@@ -26,15 +26,19 @@ export async function AdministratorApplication({ searchParams }: PageProps<'/adm
     const template = await getAdminTemplate();
 
     return (
-        <Application clientId={1} name="administrator" initialQuery={{ option, view, layout }}>
-            <ThemeProvider storageKey="web.theme.administrator" defaultTheme="dark">
-                <Language storageKey="web.locale.administrator" locale={locale} messages={messages} metadata={metadata}>
-                    <AdministratorProvider>
-                        <SessionProvider session={session}>
-                            <TemplateProvider template={template} />
-                        </SessionProvider>
-                    </AdministratorProvider>
-                </Language>
+        <Application
+            clientId={1}
+            name="administrator"
+            locale={locale}
+            messages={messages}
+            metadata={metadata}
+            session={session}
+            initialQuery={{ option, view, layout }}
+        >
+            <ThemeProvider defaultTheme="dark">
+                <AdministratorProvider>
+                    <TemplateProvider template={template} />
+                </AdministratorProvider>
             </ThemeProvider>
         </Application>
     );

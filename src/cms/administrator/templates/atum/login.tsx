@@ -26,6 +26,8 @@ const AtumLogin = () => {
     const t = useTranslations();
     const { open } = useSidebar();
 
+    if (!config) return null;
+
     return (
         <>
             <Sidebar variant="inset">

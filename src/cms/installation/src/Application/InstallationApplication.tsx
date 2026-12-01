@@ -2,14 +2,16 @@ import {
     InstallProvider,
     InstallationView,
     SetupSteps,
+    type UpdateLanguageType,
     getInstalledLangsAdministrator,
     getInstalledLangsFrontend,
+    getItems,
     getLanguageOptions,
 } from '@/cms/installation';
 import InstallWizard from '@/cms/installation/template';
 
 import { Application } from '@/libraries/src/Application';
-import { Language, getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
+import { getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
 import { ThemeProvider } from '@/libraries/vendor/wrappers';
 
 export async function InstallationApplication({ searchParams }: PageProps<'/installation'>) {
@@ -22,8 +24,11 @@ export async function InstallationApplication({ searchParams }: PageProps<'/inst
     const localeMetadata = await getLanguageMetadata('installation', locale);
     const messages = await loadMessages(undefined, locale);
 
-    // language options
+    // Language options
     const languageOptions = await getLanguageOptions();
+
+    // Additional Languages
+    const additionalLanguages = await getItems();
 
     // Installed languages
     const siteLanguages = await getInstalledLangsFrontend();
@@ -34,13 +39,22 @@ export async function InstallationApplication({ searchParams }: PageProps<'/inst
     };
 
     return (
-        <Application clientId={2} name="installation" initialQuery={{ view, step }}>
-            <ThemeProvider storageKey="web.theme.installation" defaultTheme="light">
-                <Language storageKey="web.locale.installation" locale={locale} metadata={localeMetadata} messages={messages}>
-                    <InstallProvider languageOptions={languageOptions} installedLanguages={installedLanguages}>
-                        <InstallWizard />
-                    </InstallProvider>
-                </Language>
+        <Application
+            clientId={2}
+            name="installation"
+            locale={locale}
+            metadata={localeMetadata}
+            messages={messages}
+            initialQuery={{ view, step }}
+        >
+            <ThemeProvider defaultTheme="light">
+                <InstallProvider
+                    languageOptions={languageOptions}
+                    installedLanguages={installedLanguages}
+                    additionalLanguages={additionalLanguages as UpdateLanguageType[]}
+                >
+                    <InstallWizard />
+                </InstallProvider>
             </ThemeProvider>
         </Application>
     );

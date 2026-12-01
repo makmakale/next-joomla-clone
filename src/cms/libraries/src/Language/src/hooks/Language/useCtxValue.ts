@@ -3,11 +3,10 @@
 import { useCallback, useLayoutEffect } from 'react';
 
 import { useApplication } from '@/libraries/src/Application';
-import type { LanguageProps } from '@/libraries/src/Language';
 import { setLocaleAsync } from '@/libraries/src/Language';
 
-export const useCtxValue = ({ locale, messages, metadata, storageKey }: LanguageProps) => {
-    const { name } = useApplication();
+export const useCtxValue = () => {
+    const { locale, localeStorageKey, messages, metadata } = useApplication();
 
     useLayoutEffect(() => {
         if (!locale) return;
@@ -20,9 +19,9 @@ export const useCtxValue = ({ locale, messages, metadata, storageKey }: Language
     const changeLang = useCallback(
         (lang: string) => {
             document.documentElement.lang = lang.toLowerCase();
-            setLocaleAsync(storageKey ?? `web.locale.${name}`, lang);
+            setLocaleAsync(localeStorageKey, lang);
         },
-        [name, storageKey],
+        [localeStorageKey],
     );
 
     return { locale, changeLang, messages, metadata };

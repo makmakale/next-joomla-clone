@@ -32,6 +32,7 @@ export type InstallApplicationProps = {
         frontend: InstallLanguageMetadata[];
         administrator: InstallLanguageMetadata[];
     };
+    additionalLanguages: UpdateLanguageType[];
 };
 
 export type UpdateLanguageType = {

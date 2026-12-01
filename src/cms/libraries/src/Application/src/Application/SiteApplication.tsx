@@ -1,8 +1,8 @@
 'use server';
 
-import { SiteProvider } from '@/libraries/src/Application/src/Provider/SiteProvider';
-import { Language, getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
-import { SessionProvider, getSiteSession } from '@/libraries/src/Session';
+import { SiteProvider } from '@/libraries/src/Application';
+import { getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
+import { getSiteSession } from '@/libraries/src/Session';
 import { TemplateProvider, getSiteTemplate } from '@/libraries/src/Template';
 import { ThemeProvider } from '@/libraries/vendor/wrappers';
 
@@ -26,15 +26,19 @@ export async function SiteApplication({ searchParams }: PageProps<'/'>) {
     const template = await getSiteTemplate();
 
     return (
-        <Application clientId={0} name="site" initialQuery={{ option, view, layout }}>
-            <ThemeProvider storageKey="web.theme.site" defaultTheme="light">
-                <Language storageKey="web.locale.site" locale={locale} messages={messages} metadata={metadata}>
-                    <SiteProvider>
-                        <SessionProvider session={session}>
-                            <TemplateProvider template={template} />
-                        </SessionProvider>
-                    </SiteProvider>
-                </Language>
+        <Application
+            clientId={0}
+            name="site"
+            locale={locale}
+            messages={messages}
+            metadata={metadata}
+            session={session}
+            initialQuery={{ option, view, layout }}
+        >
+            <ThemeProvider defaultTheme="light">
+                <SiteProvider>
+                    <TemplateProvider template={template} />
+                </SiteProvider>
             </ThemeProvider>
         </Application>
     );
