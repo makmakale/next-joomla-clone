@@ -4,9 +4,9 @@ import { useInstallationLanguage, useRemoveModel, useSetupModel } from '@/cms/in
 import type { InstallApplicationProps } from '@/cms/installation';
 
 export const useCtxValue = (props: InstallApplicationProps) => {
-    const languageModel = useInstallationLanguage();
-    const setupModel = useSetupModel();
+    const setupModel = useSetupModel(props.config);
     const removeModel = useRemoveModel();
+    const languageModel = useInstallationLanguage();
 
     return { ...props, languageModel, setupModel, removeModel };
 };

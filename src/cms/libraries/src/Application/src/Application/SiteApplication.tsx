@@ -29,9 +29,7 @@ export async function SiteApplication({ searchParams }: PageProps<'/'>) {
         <Application
             clientId={0}
             name="site"
-            locale={locale}
-            messages={messages}
-            metadata={metadata}
+            locale={{ language: locale, metadata, messages }}
             session={session}
             initialQuery={{ option, view, layout }}
         >

@@ -10,17 +10,17 @@ import JIcon from '@/libraries/shared/components/Icon';
 import JText from '@/libraries/shared/components/Text';
 import { Button } from '@/libraries/shared/shadcn/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
-import { useLanguageContext } from '@/libraries/src/Language';
+import { useApplication } from '@/libraries/src/Application';
 
 import AdditionalLanguages from './components/installLanguages';
 
 const Remove = () => {
-    const { metadata } = useLanguageContext();
+    const { language } = useApplication();
     const {
         removeModel: { view, step, goToStep },
     } = useInstallationContext();
 
-    const direction = metadata?.rtl ? 'left' : 'right';
+    const direction = language.isRtl() ? 'left' : 'right';
 
     return (
         <div className={cn('space-y-6', { hidden: view !== InstallationView.Remove })}>

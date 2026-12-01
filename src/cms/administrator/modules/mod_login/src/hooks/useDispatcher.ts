@@ -6,7 +6,6 @@ import { LoginSchema } from '@/cms/administrator/modules/mod_login';
 
 import { useApplication } from '@/libraries/src/Application';
 import { useModuleDispatcher } from '@/libraries/src/Dispatch/useModuleDispatcher';
-import { useLanguageContext } from '@/libraries/src/Language';
 
 import { useLoginHelper } from './useLoginHelper';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -14,8 +13,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 export const useDispatcher = () => {
     const loginHelper = useLoginHelper();
     const parent = useModuleDispatcher();
-    const { locale } = useLanguageContext();
-    const { login } = useApplication();
+    const { login, language } = useApplication();
 
     const data = parent.getLayoutData();
 
@@ -23,7 +21,7 @@ export const useDispatcher = () => {
         defaultValues: {
             username: '',
             password: '',
-            lang: locale,
+            lang: language.language,
             // option: 'com_login',
             // task: 'login',
             returnUrl: loginHelper.getReturnUriString(),

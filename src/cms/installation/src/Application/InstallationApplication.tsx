@@ -14,6 +14,8 @@ import { Application } from '@/libraries/src/Application';
 import { getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
 import { ThemeProvider } from '@/libraries/vendor/wrappers';
 
+import JConfig from '@/configuration';
+
 export async function InstallationApplication({ searchParams }: PageProps<'/installation'>) {
     const query = await searchParams;
     const view = query.view ?? InstallationView.Setup;
@@ -21,7 +23,7 @@ export async function InstallationApplication({ searchParams }: PageProps<'/inst
 
     // Language
     const locale = await getLocale('installation');
-    const localeMetadata = await getLanguageMetadata('installation', locale);
+    const metadata = await getLanguageMetadata('installation', locale);
     const messages = await loadMessages(undefined, locale);
 
     // Language options
@@ -42,9 +44,7 @@ export async function InstallationApplication({ searchParams }: PageProps<'/inst
         <Application
             clientId={2}
             name="installation"
-            locale={locale}
-            metadata={localeMetadata}
-            messages={messages}
+            locale={{ language: locale, metadata, messages }}
             initialQuery={{ view, step }}
         >
             <ThemeProvider defaultTheme="light">
@@ -52,6 +52,7 @@ export async function InstallationApplication({ searchParams }: PageProps<'/inst
                     languageOptions={languageOptions}
                     installedLanguages={installedLanguages}
                     additionalLanguages={additionalLanguages as UpdateLanguageType[]}
+                    config={JConfig}
                 >
                     <InstallWizard />
                 </InstallProvider>

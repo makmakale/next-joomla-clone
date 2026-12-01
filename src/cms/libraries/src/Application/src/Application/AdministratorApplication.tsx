@@ -1,6 +1,5 @@
 'use server';
 
-import { AdministratorProvider } from '@/libraries/src/Application';
 import { getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
 import { getAdminSession } from '@/libraries/src/Session';
 import { TemplateProvider, getAdminTemplate } from '@/libraries/src/Template';
@@ -29,16 +28,14 @@ export async function AdministratorApplication({ searchParams }: PageProps<'/adm
         <Application
             clientId={1}
             name="administrator"
-            locale={locale}
-            messages={messages}
-            metadata={metadata}
+            locale={{ language: locale, metadata, messages }}
             session={session}
             initialQuery={{ option, view, layout }}
         >
             <ThemeProvider defaultTheme="dark">
-                <AdministratorProvider>
-                    <TemplateProvider template={template} />
-                </AdministratorProvider>
+                {/*<AdministratorProvider>*/}
+                <TemplateProvider template={template} />
+                {/*</AdministratorProvider>*/}
             </ThemeProvider>
         </Application>
     );

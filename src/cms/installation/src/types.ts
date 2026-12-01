@@ -1,5 +1,7 @@
 import type { Update } from '@/libraries/services/database';
 
+import type JConfig from '@/configuration';
+
 export enum InstallationView {
     Setup = 'setup',
     Remove = 'remove',
@@ -7,8 +9,9 @@ export enum InstallationView {
 
 export enum SetupSteps {
     Step1 = 'installStep1',
-    Step2 = 'installStep2',
-    Install = 'installStep3',
+    User = 'installStep2',
+    DB = 'installStep3',
+    Install = 'installStep4',
 }
 
 export type SetupStepName = (typeof SetupSteps)[keyof typeof SetupSteps];
@@ -33,6 +36,7 @@ export type InstallApplicationProps = {
         administrator: InstallLanguageMetadata[];
     };
     additionalLanguages: UpdateLanguageType[];
+    config: typeof JConfig;
 };
 
 export type UpdateLanguageType = {

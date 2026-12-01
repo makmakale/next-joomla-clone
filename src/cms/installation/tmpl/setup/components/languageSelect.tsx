@@ -10,18 +10,17 @@ import { Button } from '@/libraries/shared/shadcn/ui/button';
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTrigger } from '@/libraries/shared/shadcn/ui/dialog';
 import { FieldGroup, FieldLegend } from '@/libraries/shared/shadcn/ui/field';
+import { useApplication } from '@/libraries/src/Application';
 import FormField from '@/libraries/src/Form/FormField';
-import { useLanguageContext } from '@/libraries/src/Language';
 
 const LanguageSelect = () => {
     const { languageOptions } = useInstallationContext();
-    const { changeLang } = useLanguageContext();
-    const { metadata } = useLanguageContext();
+    const { language } = useApplication();
 
     const [open, setOpen] = useState(false);
 
     const onChange = (lang: string) => {
-        changeLang(lang);
+        language.changeLang(lang);
         setOpen(false);
     };
 
@@ -33,10 +32,10 @@ const LanguageSelect = () => {
                     <JText text="INSTL_SELECTED_INSTALL_LANGUAGE" />
                 </CardTitle>
 
-                {metadata ? (
+                {language.metadata ? (
                     <CardDescription>
                         <div className="font-bold">
-                            {metadata?.name} | {metadata?.nativeName}
+                            {language.metadata?.name} | {language.metadata?.nativeName}
                         </div>
                     </CardDescription>
                 ) : null}

@@ -7,13 +7,13 @@ import type { SetupSchema } from '@/cms/installation/forms';
 import { formSteps, setupSchema } from '@/cms/installation/forms';
 
 import { useApplication } from '@/libraries/src/Application';
-import { useLanguageContext } from '@/libraries/src/Language';
 
+import type JConfig from '@/configuration';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-export const useSetupModel = () => {
+export const useSetupModel = (config: typeof JConfig) => {
     const { getInput, setInputValue } = useApplication();
-    const { locale } = useLanguageContext();
+    const { language } = useApplication();
 
     const input = getInput();
     const step = input.get('step');
@@ -21,18 +21,23 @@ export const useSetupModel = () => {
     // TODO: clear form values before push
     const stepsForm = useForm<SetupSchema>({
         defaultValues: {
-            language: locale,
-            site_name: 'test',
-            admin_user: 'test',
-            admin_username: 'test',
-            admin_password: 'testtesttesttest',
+            language: language.language,
+            site_name: 'Joomla Clone',
+            admin_user: 'admin',
+            admin_username: 'admin',
+            admin_password: 'administrator_password',
             admin_email: 'test@test.test',
+            db_type: 'pgsql',
+            db_host: config.dbHost,
+            db_user: config.dbUser,
+            db_pass: config.dbPass,
+            db_name: config.dbName,
         },
         resolver: zodResolver(setupSchema),
     });
 
-    const goToStep = async (nextStep: string) => {
-        const currentFields = formSteps[nextStep as keyof typeof formSteps]?.fields;
+    const goToStep = async (currStep: string, nextStep: string) => {
+        const currentFields = formSteps[currStep as keyof typeof formSteps]?.fields;
         if (currentFields) {
             const isValid = await stepsForm.trigger(currentFields);
             if (isValid) {

@@ -4,5 +4,3 @@ export * from './src/Application/AdministratorApplication';
 
 export * from './src/Provider/AdministratorProvider';
 export * from './src/Provider/SiteProvider';
-
-export * from './src/hooks/useAppInput';
