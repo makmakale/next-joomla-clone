@@ -1,6 +1,5 @@
 'use client';
 
-import { useId } from 'react';
 import { useCallback } from 'react';
 import type { ComponentProps, PropsWithChildren } from 'react';
 import { createContext, use } from 'react';
@@ -9,21 +8,8 @@ import { cn } from 'cn';
 import { FormProvider, useFormState } from 'react-hook-form';
 import type { FieldValues, useForm } from 'react-hook-form';
 
-import { useApplication } from '@/libraries/src/Application';
-import type { GetInputType } from '@/libraries/src/HTML/Registry';
-
-import { useQuery } from '@tanstack/react-query';
-
-const useCtxValue = () => {
+const useCtxValue = (fields: Record<string, unknown>[]) => {
     const { errors } = useFormState();
-    const formId = useId();
-    const { name, search } = useApplication();
-    const input = search.getInput();
-
-    const { isFetching, data: fields = [] } = useQuery<{ name: string }[]>({
-        queryKey: ['GET_FORM_FIELDS', formId],
-        queryFn: () => loadFormFields(name, input),
-    });
 
     const getFieldConfig = useCallback(
         (fieldName: string) => {
@@ -39,7 +25,7 @@ const useCtxValue = () => {
         [errors],
     );
 
-    return { loading: isFetching, getFieldConfig, getFieldError };
+    return { getFieldConfig, getFieldError };
 };
 
 const JFormContext = createContext<ReturnType<typeof useCtxValue> | null>(null);
@@ -51,50 +37,31 @@ export const useJFormContext = () => {
     return context;
 };
 
-function JFormProvider({ children }: PropsWithChildren) {
-    const value = useCtxValue();
-
-    if (value.loading) return null;
+function JFormProvider({ fields, children }: PropsWithChildren<{ fields: Record<string, unknown>[] }>) {
+    const value = useCtxValue(fields);
 
     return <JFormContext.Provider value={value}>{children}</JFormContext.Provider>;
 }
 
 interface JFormProps<TFieldValues extends FieldValues = FieldValues> extends ComponentProps<'form'> {
     form: ReturnType<typeof useForm<TFieldValues>>;
+    fields: Record<string, unknown>[];
 }
 
 const JForm = <TFieldValues extends FieldValues = FieldValues>({
     id,
     form,
+    fields,
     className,
     ...formProps
 }: JFormProps<TFieldValues>) => {
     return (
         <FormProvider {...form}>
-            <JFormProvider>
+            <JFormProvider fields={fields}>
                 <form id={id ?? 'adminForm'} {...formProps} className={cn('space-y-6', className)} />
             </JFormProvider>
         </FormProvider>
     );
 };
-
-async function loadFormFields(clientName: string, input: GetInputType, externalName?: string) {
-    const option = input.get('option');
-    const view = externalName ?? input.get('view');
-
-    const paths = {
-        site: `@/cms/${option}/forms/${view}`,
-        administrator: `@/cms/administrator/${option}/forms/${view}`,
-        installation: `@/cms/installation/forms/${view}`,
-    } as const;
-
-    try {
-        const res = await import(paths[clientName as keyof typeof paths]);
-
-        return res?.default;
-    } catch {
-        return [];
-    }
-}
 
 export default JForm;
