@@ -3,9 +3,9 @@
 import { useApplication } from '@/libraries/src/Application';
 
 const Default = () => {
-    const { getInput } = useApplication();
+    const { search } = useApplication();
 
-    const input = getInput();
+    const input = search.getInput();
     const option = input.get('option') ?? '';
     const view = input.get('view') ?? '';
     const layout = input.get('layout') ?? 'default';

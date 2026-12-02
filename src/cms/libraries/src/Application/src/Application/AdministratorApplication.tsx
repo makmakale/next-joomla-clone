@@ -33,9 +33,7 @@ export async function AdministratorApplication({ searchParams }: PageProps<'/adm
             initialQuery={{ option, view, layout }}
         >
             <ThemeProvider defaultTheme="dark">
-                {/*<AdministratorProvider>*/}
                 <TemplateProvider template={template} />
-                {/*</AdministratorProvider>*/}
             </ThemeProvider>
         </Application>
     );

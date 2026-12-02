@@ -11,7 +11,6 @@ import { Button } from '@/libraries/shared/shadcn/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
 import { Progress, ProgressLabel, ProgressValue } from '@/libraries/shared/shadcn/ui/progress';
 import { useApplication } from '@/libraries/src/Application';
-import { useFactory } from '@/libraries/src/Factory';
 import JForm from '@/libraries/src/Form/Form';
 import FormField from '@/libraries/src/Form/FormField';
 
@@ -19,19 +18,18 @@ import LanguageSelect from './components/languageSelect';
 
 const Setup = () => {
     const {
-        setupModel: { stepsForm, onSubmit, step, goToStep, progressBar },
+        setupModel: { setupForm, onSubmit, step, goToStep, progressBar },
     } = useInstallationContext();
-    const { getInput } = useApplication();
+    const { search, language } = useApplication();
 
-    const input = getInput();
+    const input = search.getInput();
     const view = input.get('view');
 
-    const Factory = useFactory();
-    const direction = Factory.getLanguage().isRtl() ? 'left' : 'right';
+    const direction = language.isRtl() ? 'left' : 'right';
 
     return (
         <div className={cn({ hidden: view !== InstallationView.Setup })}>
-            <JForm form={stepsForm} onSubmit={stepsForm.handleSubmit(onSubmit)}>
+            <JForm form={setupForm} onSubmit={setupForm.handleSubmit(onSubmit)}>
                 <div className={cn('space-y-6', { hidden: step !== SetupSteps.Step1 })}>
                     <LanguageSelect />
 
@@ -69,30 +67,6 @@ const Setup = () => {
                         <FormField name="admin_username" />
                         <FormField name="admin_password" />
                         <FormField name="admin_email" />
-                    </CardContent>
-
-                    <CardFooter>
-                        <Button size="lg" className="w-full" onClick={() => goToStep(SetupSteps.User, SetupSteps.DB)}>
-                            <JText text="INSTL_CONNECT_DB" />
-                            <JIcon icon={`chevron-${direction}`} />
-                        </Button>
-                    </CardFooter>
-                </Card>
-
-                <Card className={cn({ hidden: step !== SetupSteps.DB })}>
-                    <CardHeader>
-                        <CardTitle>
-                            <JIcon icon="database" className="me-1" />
-                            <JText text="INSTL_DATABASE" />
-                        </CardTitle>
-                    </CardHeader>
-
-                    <CardContent>
-                        <FormField name="db_type" />
-                        <FormField name="db_host" />
-                        <FormField name="db_user" />
-                        <FormField name="db_pass" />
-                        <FormField name="db_name" />
                     </CardContent>
 
                     <CardFooter>

@@ -8,18 +8,17 @@ import { formSteps, setupSchema } from '@/cms/installation/forms';
 
 import { useApplication } from '@/libraries/src/Application';
 
-import type JConfig from '@/configuration';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-export const useSetupModel = (config: typeof JConfig) => {
-    const { getInput, setInputValue } = useApplication();
+export const useSetupModel = () => {
+    const { search } = useApplication();
     const { language } = useApplication();
 
-    const input = getInput();
+    const input = search.getInput();
     const step = input.get('step');
 
     // TODO: clear form values before push
-    const stepsForm = useForm<SetupSchema>({
+    const setupForm = useForm<SetupSchema>({
         defaultValues: {
             language: language.language,
             site_name: 'Joomla Clone',
@@ -27,11 +26,6 @@ export const useSetupModel = (config: typeof JConfig) => {
             admin_username: 'admin',
             admin_password: 'administrator_password',
             admin_email: 'test@test.test',
-            db_type: 'pgsql',
-            db_host: config.dbHost,
-            db_user: config.dbUser,
-            db_pass: config.dbPass,
-            db_name: config.dbName,
         },
         resolver: zodResolver(setupSchema),
     });
@@ -39,9 +33,9 @@ export const useSetupModel = (config: typeof JConfig) => {
     const goToStep = async (currStep: string, nextStep: string) => {
         const currentFields = formSteps[currStep as keyof typeof formSteps]?.fields;
         if (currentFields) {
-            const isValid = await stepsForm.trigger(currentFields);
+            const isValid = await setupForm.trigger(currentFields);
             if (isValid) {
-                setInputValue('step', nextStep);
+                search.setInputValue('step', nextStep);
             }
         }
     };
@@ -49,16 +43,18 @@ export const useSetupModel = (config: typeof JConfig) => {
     const { startInstallation, progressBar, installResults } = useInstallationProgress();
 
     const onSubmit = async (data: SetupSchema) => {
-        setInputValue('step', SetupSteps.Install);
+        search.setInputValue('step', SetupSteps.Install);
         await startInstallation(data);
         // TODO: if !hasErrors
-        setInputValue('view', InstallationView.Remove);
-        setInputValue('step', RemoveSteps.Congrat);
+        search.setInput({
+            view: InstallationView.Remove,
+            step: RemoveSteps.Congrat,
+        });
     };
 
     return {
         step,
-        stepsForm,
+        setupForm,
         onSubmit,
         goToStep,
         progressBar,

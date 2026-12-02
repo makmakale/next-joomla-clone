@@ -10,7 +10,6 @@ export enum InstallationView {
 export enum SetupSteps {
     Step1 = 'installStep1',
     User = 'installStep2',
-    DB = 'installStep3',
     Install = 'installStep4',
 }
 

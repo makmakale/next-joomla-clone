@@ -6,9 +6,9 @@ import { createLanguageList } from '@/libraries/src/Helper/LanguageHelper';
 import { useQuery } from '@tanstack/react-query';
 
 export const useLoginHelper = () => {
-    const { getInput } = useApplication();
+    const { search } = useApplication();
 
-    const queryParams = getInput();
+    const queryParams = search.getInput();
 
     const { data: installedLanguages } = useQuery({
         queryKey: ['create_language_list', 'administrator.language.installed'],

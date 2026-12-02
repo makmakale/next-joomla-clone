@@ -10,14 +10,15 @@ import { FormProvider, useFormState } from 'react-hook-form';
 import type { FieldValues, useForm } from 'react-hook-form';
 
 import { useApplication } from '@/libraries/src/Application';
+import type { GetInputType } from '@/libraries/src/HTML/Registry';
 
 import { useQuery } from '@tanstack/react-query';
 
 const useCtxValue = () => {
     const { errors } = useFormState();
     const formId = useId();
-    const { name, getInput } = useApplication();
-    const input = getInput();
+    const { name, search } = useApplication();
+    const input = search.getInput();
 
     const { isFetching, data: fields = [] } = useQuery<{ name: string }[]>({
         queryKey: ['GET_FORM_FIELDS', formId],
@@ -77,7 +78,7 @@ const JForm = <TFieldValues extends FieldValues = FieldValues>({
     );
 };
 
-async function loadFormFields(clientName: string, input: Map<string, string>, externalName?: string) {
+async function loadFormFields(clientName: string, input: GetInputType, externalName?: string) {
     const option = input.get('option');
     const view = externalName ?? input.get('view');
 

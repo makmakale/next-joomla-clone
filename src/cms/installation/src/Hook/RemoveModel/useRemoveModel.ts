@@ -7,9 +7,9 @@ import { RemoveSteps } from '@/cms/installation';
 import { useApplication } from '@/libraries/src/Application';
 
 export const useRemoveModel = () => {
-    const { getInput, setInputValue } = useApplication();
+    const { search } = useApplication();
 
-    const input = getInput();
+    const input = search.getInput();
     const view = input.get('view');
     const step = input.get('step');
 
@@ -18,12 +18,12 @@ export const useRemoveModel = () => {
             return;
         }
         if (!step) {
-            setInputValue('step', RemoveSteps.Congrat); // TODO: what to show
+            search.setInputValue('step', RemoveSteps.Congrat); // TODO: what to show
         }
     }, [view, step]);
 
     const goToStep = async (nextStep: string) => {
-        setInputValue('step', nextStep);
+        search.setInputValue('step', nextStep);
     };
 
     return {

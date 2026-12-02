@@ -46,46 +46,5 @@
         "label": "INSTL_ADMIN_EMAIL_DESC",
         "validate": "email",
         "required": true
-    },
-    {
-        "name": "db_type",
-        "type": "databaseconnection",
-        "label": "INSTL_DATABASE_TYPE_DESC",
-        "supported": "mysql,mysqli,pgsql",
-        "required": true,
-        "default": "pgsql",
-        "filter": "string",
-        "readOnly": true
-    },
-    {
-        "name": "db_host",
-        "type": "text",
-        "label": "INSTL_DATABASE_HOST_DESC",
-        "default": "localhost",
-        "required": true,
-        "readOnly": true
-    },
-    {
-        "name": "db_user",
-        "type": "text",
-        "label": "INSTL_DATABASE_USER_DESC",
-        "required": true,
-        "readOnly": true
-    },
-    {
-        "name": "db_pass",
-        "type": "password",
-        "label": "INSTL_DATABASE_PASSWORD_DESC",
-        "autoComplete": "off",
-        "filter": "raw",
-        "readOnly": true
-    },
-    {
-        "name": "db_name",
-        "type": "text",
-        "label": "INSTL_DATABASE_NAME_DESC",
-        "required": true,
-        "default": "joomla_db",
-        "readOnly": true
     }
 ]

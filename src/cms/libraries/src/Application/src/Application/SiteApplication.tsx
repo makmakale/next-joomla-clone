@@ -1,6 +1,5 @@
 'use server';
 
-import { SiteProvider } from '@/libraries/src/Application';
 import { getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
 import { getSiteSession } from '@/libraries/src/Session';
 import { TemplateProvider, getSiteTemplate } from '@/libraries/src/Template';
@@ -34,9 +33,7 @@ export async function SiteApplication({ searchParams }: PageProps<'/'>) {
             initialQuery={{ option, view, layout }}
         >
             <ThemeProvider defaultTheme="light">
-                <SiteProvider>
-                    <TemplateProvider template={template} />
-                </SiteProvider>
+                <TemplateProvider template={template} />
             </ThemeProvider>
         </Application>
     );

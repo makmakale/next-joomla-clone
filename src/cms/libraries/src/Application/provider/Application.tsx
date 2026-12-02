@@ -35,7 +35,7 @@ const useContextValue = ({ initialQuery, locale, ...props }: ApplicationProps) =
         queryFn: getConfiguration,
     });
 
-    const registry = useRegistry(initialQuery);
+    const search = useRegistry(initialQuery);
     const language = useLanguage({
         storageKey: `web.locale.${props.name}`,
         ...locale,
@@ -61,12 +61,12 @@ const useContextValue = ({ initialQuery, locale, ...props }: ApplicationProps) =
     };
 
     return {
-        ...props,
-        language,
         themeStorageKey,
         sessionStorageKey,
+        ...props,
+        language,
+        search,
         config: config!,
-        ...registry,
         modules,
         login: _login,
     };
