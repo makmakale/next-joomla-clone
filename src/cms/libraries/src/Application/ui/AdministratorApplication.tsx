@@ -2,7 +2,7 @@
 
 import { getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
 import { getAdminSession } from '@/libraries/src/Session';
-import { TemplateProvider, getAdminTemplate } from '@/libraries/src/Template';
+import { getAdminTemplate, TemplateProvider } from '@/libraries/src/Template';
 import { ThemeProvider } from '@/libraries/vendor/wrappers';
 
 import { Application } from '../model/context';

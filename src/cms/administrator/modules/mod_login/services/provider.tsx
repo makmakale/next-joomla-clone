@@ -1,14 +1,11 @@
-'use client';
-
 import type { PropsWithChildren } from 'react';
-import { createContext, use } from 'react';
-
-import { useDispatcher } from '../src/hooks/useDispatcher';
+import { createContext, useContext } from 'react';
+import { useDispatcher } from '../src/Dispatcher/Dispatcher';
 
 const ModLoginContext = createContext<ReturnType<typeof useDispatcher> | null>(null);
 
-export const useModLoginContext = () => {
-    const context = use(ModLoginContext);
+export const useModLogin = () => {
+    const context = useContext(ModLoginContext);
     if (!context) throw new Error('useModLogin should be used within <ModLoginProvider>');
 
     return context;

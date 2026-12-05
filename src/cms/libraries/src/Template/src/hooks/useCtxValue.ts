@@ -1,11 +1,10 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
-
 import { useApplication } from '@/libraries/src/Application';
 import type { Template } from '@/libraries/src/Template/src/types';
 
 import get from 'lodash/get';
+import { usePathname } from 'next/navigation';
 
 export const useCtxValue = (template: Template | undefined) => {
     const { session } = useApplication();

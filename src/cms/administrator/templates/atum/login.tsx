@@ -1,7 +1,3 @@
-import Image from 'next/image';
-
-import { cn } from 'cn';
-
 import JInclude from '@/libraries/shared/components/include';
 import { Card, CardContent, CardHeader } from '@/libraries/shared/shadcn/ui/card';
 import {
@@ -17,11 +13,15 @@ import {
 import { useApplication } from '@/libraries/src/Application';
 import { useTranslations } from '@/libraries/src/Language';
 
+import { cn } from 'cn';
+import Image from 'next/image';
+import type { PropsWithChildren } from 'react';
+
 import brandLarge from './images/logos/brand-large.svg';
 import brandSmall from './images/logos/brand-small.svg';
 import loginLogo from './images/logos/login.svg';
 
-const AtumLogin = () => {
+const AtumLogin = ({ children }: PropsWithChildren) => {
     const { config } = useApplication();
     const t = useTranslations();
     const { open } = useSidebar();
@@ -49,7 +49,6 @@ const AtumLogin = () => {
                             <h2>{t('TPL_ATUM_BACKEND_LOGIN')}</h2>
                         </div>
                     </SidebarGroup>
-                    <SidebarGroup />
                 </SidebarContent>
                 <SidebarFooter>
                     <JInclude type="modules" name="sidebar" style="body" />
@@ -81,9 +80,7 @@ const AtumLogin = () => {
                                         <JInclude type="message" />
                                     </div>
                                     <div className="flex items-center justify-center">
-                                        <div className="login w-full">
-                                            <JInclude type="component" />
-                                        </div>
+                                        <div className="login w-full">{children}</div>
                                     </div>
                                 </CardContent>
                             </Card>
@@ -95,7 +92,7 @@ const AtumLogin = () => {
     );
 };
 
-export default () => (
+export default ({ children }: PropsWithChildren) => (
     <SidebarProvider
         style={
             {
@@ -103,6 +100,6 @@ export default () => (
             } as React.CSSProperties
         }
     >
-        <AtumLogin />
+        <AtumLogin>{children}</AtumLogin>
     </SidebarProvider>
 );

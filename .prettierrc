@@ -11,20 +11,7 @@
   "bracketSameLine": false,
   "arrowParens": "avoid",
   "endOfLine": "auto",
-  "importOrder": [
-    "^dotenv/*",
-    "^next/(.*)$",
-    "^react$",
-    "<THIRD_PARTY_MODULES>",
-    "^(?!.*\\.(c|le|sc)ss$).*@/cms/(.*)$",
-    "^(?!.*\\.(c|le|sc)ss$).*@/libraries/(.*)$",
-    "^(?!.*\\.(c|le|sc)ss$).*[./].*$",
-    "\\.(c|le|sc)ss$"
-  ],
-  "importOrderSeparation": true,
-  "importOrderSortSpecifiers": true,
   "plugins": [
-    "@trivago/prettier-plugin-sort-imports",
     "prettier-plugin-tailwindcss"
   ]
 }

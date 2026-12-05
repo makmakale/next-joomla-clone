@@ -1,10 +1,9 @@
 'use server';
 
-import { genSalt, hash } from 'bcrypt-ts';
-
-import type { SetupSchema } from '@/cms/installation/forms';
+import type { SetupSchema } from '@/cms/installation/lib';
 
 import { db, usersTable } from '@/libraries/services/database';
+import { hashPassword } from '@/libraries/src/User/UserHelper';
 
 import isEmpty from 'lodash/isEmpty';
 
@@ -12,8 +11,7 @@ export const setSuperAdminUser = async (data?: SetupSchema) => {
     if (isEmpty(data)) return { success: false, message: 'No data to install' };
 
     try {
-        const salt = await genSalt(10);
-        const hashPassword = await hash(data.admin_password, salt);
+        const hashedPassword = hashPassword(data.admin_password);
 
         await db
             .insert(usersTable)
@@ -21,7 +19,7 @@ export const setSuperAdminUser = async (data?: SetupSchema) => {
                 name: data.admin_user,
                 username: data.admin_username,
                 email: data.admin_email,
-                password: hashPassword,
+                password: hashedPassword,
                 registerDate: new Date(),
             })
             .onConflictDoNothing();

@@ -1,15 +1,14 @@
 'use client';
 
 import { useModuleHelper } from '@/libraries/src/Module';
+import { useLoginHelper } from '../Helper/useLoginHelper';
 
-import { useLoginModel } from '../LoginModel/useLoginModel';
-
-export const useCtxValue = () => {
+export const useDispatcher = () => {
     const { getModules } = useModuleHelper();
 
-    const loginModel = useLoginModel();
+    const loginHelper = useLoginHelper();
 
-    const loginModule = loginModel.getLoginModule('mod_login');
+    const loginModule = loginHelper.getLoginModule('mod_login');
     const modules = getModules('login');
 
     return {

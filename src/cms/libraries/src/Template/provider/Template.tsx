@@ -1,13 +1,12 @@
 'use client';
 
+import { useApplication } from '@/libraries/src/Application';
+import type { Template } from '@/libraries/src/Template/src/types';
 import type { PropsWithChildren } from 'react';
 import { createContext, use } from 'react';
 
-import { useApplication } from '@/libraries/src/Application';
-
 import { templatesCache } from '../src/constants/store';
 import { useCtxValue } from '../src/hooks/useCtxValue';
-import type { Template } from '../src/types';
 
 const TemplateContext = createContext<ReturnType<typeof useCtxValue> | null>(null);
 
@@ -20,10 +19,9 @@ export const useTemplateContext = () => {
 
 export function TemplateProvider({ template, children }: PropsWithChildren<{ template: Template | undefined }>) {
     const value = useCtxValue(template);
-    const { clientId, session } = useApplication();
+    const { clientId } = useApplication();
 
-    const tmplName = clientId === 0 ? template?.template : `${template?.template}${!session ? '/login' : undefined}`;
-    const RenderTemplate = tmplName ? templatesCache.get(clientId)?.get(tmplName) : undefined;
+    const RenderTemplate = template ? templatesCache.get(clientId)?.get(template.template) : undefined;
 
     if (!RenderTemplate) return null;
 

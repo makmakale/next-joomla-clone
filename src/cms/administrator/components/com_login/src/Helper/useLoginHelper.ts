@@ -1,12 +1,12 @@
 'use client';
 
-import { _load } from '../../actions/serverActions';
 import { useQuery } from '@tanstack/react-query';
+import { loadAsync } from '../../api';
 
-export const useLoginModel = () => {
+export const useLoginHelper = () => {
     const { data: modules = [] } = useQuery({
         queryKey: ['get_login_modules'],
-        queryFn: () => _load('mod_login'),
+        queryFn: () => loadAsync('mod_login'),
     });
 
     function getLoginModule(name: string = 'mod_login', title?: string) {
@@ -27,6 +27,7 @@ export const useLoginModel = () => {
                 position: '',
                 showTitle: false,
                 params: {},
+                content: '',
             };
         }
 

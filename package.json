@@ -40,7 +40,6 @@
     },
     "devDependencies": {
         "@tailwindcss/turbopack": "^4",
-        "@trivago/prettier-plugin-sort-imports": "^6.0.2",
         "@types/lodash": "^4.17.26",
         "@types/node": "^20",
         "@types/pg": "^8.23.1",

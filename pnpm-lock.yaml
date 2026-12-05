@@ -76,9 +76,6 @@ importers:
       '@tailwindcss/turbopack':
         specifier: ^4
         version: 4.3.3
-      '@trivago/prettier-plugin-sort-imports':
-        specifier: ^6.0.2
-        version: 6.0.2(prettier@3.9.6)(supports-color@7.2.0)
       '@types/lodash':
         specifier: ^4.17.26
         version: 4.17.27
@@ -4267,6 +4264,7 @@ snapshots:
       prettier: 3.9.6
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   '@ts-morph/common@0.29.1':
     dependencies:
@@ -5595,7 +5593,8 @@ snapshots:
       has-symbols: 1.1.0
       set-function-name: 2.0.2
 
-  javascript-natural-sort@0.7.1: {}
+  javascript-natural-sort@0.7.1:
+    optional: true
 
   jiti@2.7.0: {}
 
@@ -5715,7 +5714,8 @@ snapshots:
     dependencies:
       p-locate: 5.0.0
 
-  lodash-es@4.18.1: {}
+  lodash-es@4.18.1:
+    optional: true
 
   lodash.merge@4.6.2: {}
 
@@ -5953,10 +5953,12 @@ snapshots:
   parse-imports-exports@0.2.4:
     dependencies:
       parse-statements: 1.0.11
+    optional: true
 
   parse-ms@4.0.0: {}
 
-  parse-statements@1.0.11: {}
+  parse-statements@1.0.11:
+    optional: true
 
   path-browserify@1.0.1: {}
 

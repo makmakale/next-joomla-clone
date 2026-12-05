@@ -1,8 +1,5 @@
 'use client';
 
-import type { Credentials, LoginAttributes } from '@/cms/administrator/components/com_login';
-import { login } from '@/cms/administrator/components/com_login';
-
 import { getConfiguration } from '@/libraries/services/configuration';
 import type { ApplicationProps } from '@/libraries/src/Application/types';
 import { useRegistry } from '@/libraries/src/HTML/Registry';
@@ -31,20 +28,6 @@ export const useCtxValue = ({ initialQuery, locale, ...props }: ApplicationProps
         queryFn: () => getModuleList(props.clientId),
     });
 
-    const _login = async (credentials: Credentials, options: LoginAttributes) => {
-        try {
-            await login(credentials, options);
-
-            return {
-                success: true,
-            };
-        } catch {
-            return {
-                success: false,
-            };
-        }
-    };
-
     return {
         themeStorageKey,
         sessionStorageKey,
@@ -53,6 +36,5 @@ export const useCtxValue = ({ initialQuery, locale, ...props }: ApplicationProps
         search,
         config: config!,
         modules,
-        login: _login,
     };
 };

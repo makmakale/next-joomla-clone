@@ -1,88 +1,78 @@
 'use client';
 
-import Link from 'next/link';
-
-import { Controller } from 'react-hook-form';
-
-import { useModLoginContext } from '@/cms/administrator/modules/mod_login/services/provider';
-
+import { useModLogin } from '@/cms/administrator/modules/mod_login/services/provider';
 import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@/libraries/shared/shadcn/ui/field';
+import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@/libraries/shared/shadcn/ui/field';
 import HTMLHelper from '@/libraries/src/HTML/HTMLHelper';
 import { useTranslations } from '@/libraries/src/Language';
+import Form from 'next/form';
+import Link from 'next/link';
+import { Activity } from 'react';
 
 export default () => {
-    const { form, onSubmit, langs } = useModLoginContext();
+    const { langs, state, dispatchAction } = useModLogin();
     const t = useTranslations();
 
     return (
         <>
-            <form onSubmit={form.handleSubmit(onSubmit)}>
+            <Form action={dispatchAction}>
+                <div>
+                    <pre>{JSON.stringify(state.errors, null, 2)}</pre>
+                </div>
                 <FieldSet>
                     <FieldLegend className="hidden">{t('MOD_LOGIN')}</FieldLegend>
+
                     <FieldGroup>
-                        <Controller
-                            name="username"
-                            control={form.control}
-                            render={({ field, fieldState }) => (
-                                <Field>
-                                    <FieldLabel htmlFor="mod-login-username">{t('JGLOBAL_USERNAME')}</FieldLabel>
-                                    <HTMLHelper.Input
-                                        {...field}
-                                        id="mod-login-username"
-                                        autoComplete="username"
-                                        autoFocus
-                                        required
-                                        invalid={fieldState.invalid}
-                                    />
-                                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                                </Field>
-                            )}
-                        />
+                        <Field>
+                            <FieldLabel htmlFor="mod-login-username">{t('JGLOBAL_USERNAME')}</FieldLabel>
+                            <HTMLHelper.Input
+                                id="mod-login-username"
+                                name="username"
+                                autoComplete="username"
+                                defaultValue={state?.values?.username as string}
+                                autoFocus
+                                required
+                            />
+                        </Field>
                     </FieldGroup>
                     <FieldGroup>
-                        <Controller
-                            name="password"
-                            control={form.control}
-                            render={({ field, fieldState }) => (
-                                <Field>
-                                    <FieldLabel htmlFor="mod-login-password">{t('JGLOBAL_PASSWORD')}</FieldLabel>
-                                    <HTMLHelper.Password
-                                        {...field}
-                                        id="mod-login-password"
-                                        required
-                                        autoComplete="current-password"
-                                        invalid={fieldState.invalid}
-                                    />
-                                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                                </Field>
-                            )}
-                        />
+                        <Field>
+                            <FieldLabel htmlFor="mod-login-password">{t('JGLOBAL_PASSWORD')}</FieldLabel>
+                            <HTMLHelper.Password
+                                id="mod-login-password"
+                                name="password"
+                                autoComplete="current-password"
+                                defaultValue={state?.values?.password as string}
+                                required
+                            />
+                        </Field>
                     </FieldGroup>
-                    <div className="mt-4">
-                        {langs.length > 0 && (
+
+                    <Activity mode={langs.length > 1 ? 'visible' : 'hidden'}>
+                        <div className="mt-4">
                             <FieldGroup>
-                                <Controller
-                                    name="lang"
-                                    control={form.control}
-                                    render={({ field, fieldState }) => (
-                                        <Field>
-                                            <FieldLabel htmlFor="lang">{t('MOD_LOGIN_LANGUAGE')}</FieldLabel>
-                                            <HTMLHelper.Select items={langs} {...field} invalid={fieldState.invalid} />
-                                            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                                        </Field>
-                                    )}
-                                />
+                                <Field>
+                                    <FieldLabel htmlFor="mod-login-lang">{t('MOD_LOGIN_LANGUAGE')}</FieldLabel>
+                                    <HTMLHelper.Select
+                                        name="lang"
+                                        id="mod-login-lang"
+                                        items={langs}
+                                        defaultValue={state?.values?.lang as string}
+                                    />
+                                </Field>
                             </FieldGroup>
-                        )}
-                    </div>
-                    <FieldGroup>
-                        <Button variant="outline" type="submit" className="mt-4 h-10">
-                            {t('JLOGIN')}
-                        </Button>
-                    </FieldGroup>
+                        </div>
+                    </Activity>
+
+                    <Button variant="outline" type="submit" className="mt-4 h-10">
+                        {t('JLOGIN')}
+                    </Button>
+
+                    <input type="hidden" name="option" value="com_login" />
+                    <input type="hidden" name="task" value="login" />
+                    <input type="hidden" name="returnUrl" defaultValue={state?.values?.returnUrl} />
                 </FieldSet>
-            </form>
+            </Form>
 
             <div className="mt-4 text-center">
                 <Link href="#" target="_blank" rel="noopener nofollow">

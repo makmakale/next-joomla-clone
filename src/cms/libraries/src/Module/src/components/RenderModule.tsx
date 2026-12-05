@@ -1,25 +1,15 @@
-import { Fragment } from 'react';
+'use client';
 
-import dynamic from 'next/dynamic';
+import type { ModuleByName } from '@/cms/administrator/components/com_login';
 
 import { useApplication } from '@/libraries/src/Application';
 
 import get from 'lodash/get';
 
-export const RenderModule = <
-    T extends
-        | {
-              id: number;
-              title: string;
-              module: string;
-              position: string;
-              content?: string | null;
-              showTitle: boolean;
-              params: unknown;
-          }
-        | null
-        | undefined,
->({
+import dynamic from 'next/dynamic';
+import { Fragment } from 'react';
+
+export const RenderModule = <T extends ModuleByName | null | undefined>({
     module,
     attribs = {},
 }: {
@@ -50,22 +40,11 @@ async function renderRawLayout(clientName: string, modName: string) {
     switch (clientName) {
         case 'administrator': {
             try {
-                const Provider = (
-                    await import(`@/cms/administrator/modules/${modName}/services/provider.tsx`).catch(() => ({
-                        default: Fragment,
-                    }))
-                ).default;
-                const layoutRes = await import(`@/cms/administrator/modules/${modName}/tmpl/default.tsx`);
+                const mod = await import(`@/cms/administrator/modules/${modName}`);
 
-                const Layout = layoutRes?.default;
-
-                return () => (
-                    <Provider>
-                        <Layout />
-                    </Provider>
-                );
+                return mod?.default;
             } catch {
-                throw new Error(`Module "/administrator/modules/${modName}/tmpl/default.tsx" not found`);
+                throw new Error(`Module "/administrator/modules/${modName}" not found`);
             }
         }
         case 'site': {

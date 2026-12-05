@@ -1,11 +1,10 @@
 'use client';
 
 import { RenderModule } from '@/libraries/src/Module';
+import { useComLogin } from '../services/provider';
 
-import { useComLoginContext } from '../../services/provider';
-
-export default () => {
-    const { loginModule, modules } = useComLoginContext();
+export default function ComLoginLayout() {
+    const { loginModule, modules } = useComLogin();
 
     return (
         <>
@@ -14,4 +13,4 @@ export default () => {
             {modules.map(mod => mod.module !== 'mod_login' && <RenderModule key={mod.id} module={mod} />)}
         </>
     );
-};
+}
