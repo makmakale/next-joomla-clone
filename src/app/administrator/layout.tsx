@@ -1,22 +1,29 @@
+import { isInstalled } from '@/libraries/services/configuration';
+import { Application } from '@/libraries/src/Application';
+import { getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
+import { MessageProvider } from '@/libraries/src/Message/MessageProvider';
+import { getFlashMessages } from '@/libraries/src/Message/MessageStore.server';
+import { getAdminSession } from '@/libraries/src/Session';
+import { ThemeProvider } from '@/libraries/vendor/wrappers';
 import { redirect } from 'next/navigation';
 
-import { isInstalled } from '@/libraries/services/configuration';
-import { AdministratorApplication } from '@/libraries/src/Application';
-import { SessionProvider, getAdminSession } from '@/libraries/src/Session';
-import { TemplateProvider, getAdminTemplate } from '@/libraries/src/Template';
-
-export default async function Layout({ defines }: LayoutProps<'/administrator'>) {
+export default async function Layout({ children }: LayoutProps<'/administrator'>) {
     if (!(await isInstalled())) redirect('/installation');
 
+    // Language
+    const locale = await getLocale('administrator');
+    const metadata = await getLanguageMetadata('administrator', locale);
+    const messages = await loadMessages(undefined, locale);
+
+    // Session
     const session = await getAdminSession();
-    const template = await getAdminTemplate();
 
     return (
-        <AdministratorApplication>
-            <SessionProvider session={session}>
-                {defines}
-                <TemplateProvider template={template} />
-            </SessionProvider>
-        </AdministratorApplication>
+        <Application clientId={1} name="administrator" locale={{ language: locale, metadata, messages }} session={session}>
+            <ThemeProvider defaultTheme="dark">
+                <MessageProvider initialMessages={await getFlashMessages()} />
+                {children}
+            </ThemeProvider>
+        </Application>
     );
 }

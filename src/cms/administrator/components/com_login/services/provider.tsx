@@ -1,21 +1,20 @@
 'use client';
 
 import type { PropsWithChildren } from 'react';
-import { createContext, use } from 'react';
+import { createContext, useContext } from 'react';
+import { useDispatcher } from '../src/Dispatcher/Dispatcher';
 
-import { useCtxValue } from '../src/hooks/Login/useCtxValue';
+const ComLoginContext = createContext<ReturnType<typeof useDispatcher> | null>(null);
 
-const ComLoginContext = createContext<ReturnType<typeof useCtxValue> | null>(null);
-
-export const useComLoginContext = () => {
-    const context = use(ComLoginContext);
+export const useComLogin = () => {
+    const context = useContext(ComLoginContext);
     if (!context) throw new Error('useComLogin should be used within <ComLoginProvider>');
 
     return context;
 };
 
 export default function ComLoginProvider({ children }: PropsWithChildren) {
-    const value = useCtxValue();
+    const value = useDispatcher();
 
     return <ComLoginContext.Provider value={value}>{children}</ComLoginContext.Provider>;
 }

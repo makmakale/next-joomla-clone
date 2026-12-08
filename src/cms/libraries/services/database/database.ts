@@ -1,9 +1,6 @@
-import 'server-only';
-
 import { Pool } from 'pg';
 
 import * as schema from './schema';
-import JConfig from '@/configuration';
 import { drizzle } from 'drizzle-orm/node-postgres';
 
 const globalDb = globalThis as typeof globalThis & { pgPool?: Pool };
@@ -11,14 +8,14 @@ const globalDb = globalThis as typeof globalThis & { pgPool?: Pool };
 const pool =
     globalDb.pgPool ??
     new Pool({
-        host: JConfig.dbHost,
-        port: JConfig.dbPort,
-        user: JConfig.dbUser,
-        password: JConfig.dbPass,
-        database: JConfig.dbName,
-        ssl: JConfig.dbSsl,
+        host: process.env.DB_HOSTNAME!,
+        port: Number(process.env.DB_PORT) || 5432,
+        user: process.env.DB_USERNAME!,
+        password: process.env.DB_PASSWORD!,
+        database: process.env.DB_NAME!,
+        ssl: process.env.NODE_ENV === 'production',
         connectionTimeoutMillis: 5000,
-    }).on('error', err => console.error('[DB]', err.message));
+    });
 
 if (process.env.NODE_ENV !== 'production') globalDb.pgPool = pool;
 

@@ -1,29 +1,29 @@
 'use client';
 
-import { cn } from 'cn';
-
 import {
+    Select as UISelect,
     SelectContent,
     SelectGroup,
     SelectItem,
     SelectTrigger,
     SelectValue,
-    Select as UISelect,
 } from '@/libraries/shared/shadcn/ui/select';
+import { cn } from 'cn';
 
 type SelectProps = {
+    id?: string;
     items: React.ComponentProps<typeof UISelect>['items'];
     name: string;
-    value?: string;
-    onChange: React.ComponentProps<typeof UISelect>['onValueChange'];
+    defaultValue?: React.ComponentProps<typeof UISelect>['defaultValue'];
+    onChange?: React.ComponentProps<typeof UISelect>['onValueChange'];
     invalid?: boolean;
     className?: string;
 };
 
-const Select = ({ items, name, value, onChange, invalid, className }: SelectProps) => {
+const Select = ({ id, items, name, defaultValue, onChange, invalid, className }: SelectProps) => {
     return (
-        <UISelect items={items} name={name} defaultValue={value} value={value} onValueChange={onChange}>
-            <SelectTrigger id={name} className={cn('w-full', className)} aria-invalid={invalid}>
+        <UISelect items={items} name={name} defaultValue={defaultValue} onValueChange={onChange}>
+            <SelectTrigger id={id ?? name} className={cn('w-full', className)} aria-invalid={invalid}>
                 <SelectValue />
             </SelectTrigger>
             <SelectContent alignItemWithTrigger={false}>

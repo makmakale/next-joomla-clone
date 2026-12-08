@@ -3,10 +3,10 @@ import * as p from 'drizzle-orm/pg-core';
 export const sessionTable = p.pgTable(
     'session',
     {
-        sessionId: p.text('session_id').notNull().primaryKey(),
+        sessionId: p.serial('session_id').notNull().primaryKey(),
         clientId: p.smallint('client_id'),
         guest: p.boolean('guest').default(true),
-        time: p.integer('time').default(0).notNull(),
+        time: p.bigint('time', { mode: 'number' }).default(0).notNull(),
         data: p.text('data'),
         userid: p.bigint('userid', { mode: 'number' }).default(0),
         username: p.varchar('username', { length: 150 }).default(''),

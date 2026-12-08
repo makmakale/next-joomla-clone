@@ -1,24 +1,86 @@
+import JIcon from '@/libraries/shared/components/Icon';
 import JInclude from '@/libraries/shared/components/include';
-import { Card, CardContent, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarGroup,
+    SidebarHeader,
+    SidebarInset,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    SidebarProvider,
+    useSidebar,
+} from '@/libraries/shared/shadcn/ui/sidebar';
+import { useApplication } from '@/libraries/src/Application';
+import { useTranslations } from '@/libraries/src/Language';
 
-const Atum = () => {
+import { cn } from 'cn';
+import Image from 'next/image';
+import type { PropsWithChildren } from 'react';
+
+import brandLarge from './images/logos/brand-large.svg';
+import brandSmall from './images/logos/brand-small.svg';
+
+const Atum = ({ children }: PropsWithChildren) => {
+    const { config } = useApplication();
+    const t = useTranslations();
+    const { open, toggleSidebar } = useSidebar();
+
+    if (!config) return null;
+
     return (
-        <div className="flex min-h-screen w-full flex-col items-center justify-center bg-gradient-to-r from-indigo-400 to-cyan-400 p-6">
-            <Card className="w-full flex-1 py-0">
-                <CardHeader>
-                    <CardTitle>Cpanel</CardTitle>
-                </CardHeader>
-
-                <CardContent className="flex-1">
-                    <div className="flex w-full flex-1 flex-col items-center justify-center">
-                        <main className="w-full max-w-160 flex-1 space-y-6 py-4">
-                            <JInclude type="component" />
-                        </main>
+        <>
+            <Sidebar variant="inset" collapsible="icon">
+                <SidebarHeader className="h-16">
+                    <div className={cn('flex h-full items-center', { 'justify-center': !open })}>
+                        <Image
+                            src={open ? brandLarge : brandSmall}
+                            alt={t('TPL_ATUM_BACK_TO_CONTROL_PANEL')}
+                            loading="eager"
+                            decoding="async"
+                        />
                     </div>
-                </CardContent>
-            </Card>
-        </div>
+                </SidebarHeader>
+
+                <SidebarContent>
+                    <SidebarGroup>
+                        <SidebarMenu>
+                            <SidebarMenuItem>
+                                <SidebarMenuButton onClick={toggleSidebar}>
+                                    <JIcon icon={open ? 'toggle-on' : 'toggle-off'} />
+                                    {t('JTOGGLE_SIDEBAR_MENU')}
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        </SidebarMenu>
+
+                        <JInclude type="modules" name="menu" />
+                    </SidebarGroup>
+                </SidebarContent>
+            </Sidebar>
+
+            <SidebarInset className="overflow-hidden">
+                <div className="flex flex-1 flex-col">
+                    <div className="@container/main flex flex-1 flex-col gap-2">
+                        <div className="flex flex-col gap-4 px-4 py-4 md:gap-6 md:px-6 md:py-6">
+                            <JInclude type="message" />
+                            {children}
+                        </div>
+                    </div>
+                </div>
+            </SidebarInset>
+        </>
     );
 };
 
-export default Atum;
+export default ({ children }: PropsWithChildren) => (
+    <SidebarProvider
+        style={
+            {
+                '--sidebar-width': '18rem',
+            } as React.CSSProperties
+        }
+    >
+        <Atum>{children}</Atum>
+    </SidebarProvider>
+);

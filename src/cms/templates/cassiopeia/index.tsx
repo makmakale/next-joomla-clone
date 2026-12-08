@@ -1,20 +1,17 @@
 'use client';
 
-import type { PropsWithChildren } from 'react';
-
-import { Card, CardContent, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
+import { Card, CardContent } from '@/libraries/shared/shadcn/ui/card';
 import { useTranslations } from '@/libraries/src/Language';
 
-const Cassiopeia = ({ children }: PropsWithChildren) => {
+const Cassiopeia = () => {
     const t = useTranslations();
 
     return (
-        <div className="bg-background flex h-dvh flex-col items-center justify-center gap-4">
+        <div className="flex min-h-screen w-full flex-col items-center justify-center bg-gradient-to-r from-indigo-400 to-cyan-400 p-6">
             <Card>
-                <CardHeader>
-                    <CardTitle>{t('CASSIOPEIA')}</CardTitle>
-                </CardHeader>
-                <CardContent>{children}</CardContent>
+                <CardContent className="flex flex-1 items-center justify-center">
+                    <h1 className="font-sans text-4xl">{t('CASSIOPEIA')}</h1>
+                </CardContent>
             </Card>
         </div>
     );

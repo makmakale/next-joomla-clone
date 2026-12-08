@@ -1,13 +1,20 @@
 'use server';
 
-import { cookies } from 'next/headers';
-
-import { jwtVerify } from 'jose';
-
 import JConfig from '@/configuration';
+import type { Session } from '@/libraries/services/database';
+import { jwtVerify, SignJWT } from 'jose';
+import { cookies } from 'next/headers';
 
 const secretKey = JConfig.sessionSecret;
 const encodedKey = new TextEncoder().encode(secretKey);
+
+export async function encrypt(payload: Session) {
+    return new SignJWT(payload)
+        .setProtectedHeader({ alg: 'HS256' })
+        .setIssuedAt()
+        .setExpirationTime(payload.time)
+        .sign(encodedKey);
+}
 
 export async function decrypt(session: string | undefined = '') {
     try {
@@ -25,6 +32,12 @@ export async function decrypt(session: string | undefined = '') {
 
 export const getAdminSession = async () => {
     const cookie = (await cookies()).get('web.session.administrator')?.value;
+
+    return await decrypt(cookie);
+};
+
+export const getSiteSession = async () => {
+    const cookie = (await cookies()).get('web.session.site')?.value;
 
     return await decrypt(cookie);
 };

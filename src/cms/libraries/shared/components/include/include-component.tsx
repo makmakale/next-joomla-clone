@@ -5,23 +5,24 @@ import { Fragment } from 'react';
 import dynamic from 'next/dynamic';
 
 import { useApplication } from '@/libraries/src/Application';
+import type { GetInputType } from '@/libraries/src/HTML/Registry';
 
 export interface JIncludeComponentType {
     type: 'component';
 }
 
 export function JIncludeComponent() {
-    const { name, getInput } = useApplication();
+    const { name, search } = useApplication();
 
-    const input = getInput();
+    const input = search.getInput();
 
     const RenderComponent = dynamic(() => getComponent(name, input), { ssr: false });
 
     return <RenderComponent />;
 }
 
-async function getComponent(name: string, query: Map<string, string>) {
-    const option = query.get('option') ?? '';
+async function getComponent(name: string, query: GetInputType) {
+    const option = String(query.get('option')) ?? '';
     const view = query.get('view') ?? option.replace('com_', '');
     const layout = query.get('layout') ?? 'default';
 
@@ -77,6 +78,6 @@ async function getComponent(name: string, query: Map<string, string>) {
         }
 
         default:
-            return null;
+            return () => null;
     }
 }

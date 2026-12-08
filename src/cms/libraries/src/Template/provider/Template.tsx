@@ -1,31 +1,12 @@
 'use client';
 
+import { useApplication } from '@/libraries/src/Application';
+import type { Template } from '@/libraries/src/Template/src/types';
+import type { PropsWithChildren } from 'react';
 import { createContext, use } from 'react';
 
-import dynamic from 'next/dynamic';
-import { usePathname } from 'next/navigation';
-
-import { useApplication } from '@/libraries/src/Application';
-import { useSessionContext } from '@/libraries/src/Session/provider/Session';
-
-import { loadTemplate } from '../src/actions/loadTemplate';
-import type { Template } from '../src/types';
-import get from 'lodash/get';
-
-const useCtxValue = (template: Template | undefined) => {
-    const { session } = useSessionContext();
-    const pathname = usePathname();
-
-    return {
-        hiddenMenu: !session,
-        cpanel: pathname === '/administrator',
-        params: {
-            get<Value = unknown>(name: string, defaultValue?: Value) {
-                return get(template?.params, name, defaultValue);
-            },
-        },
-    };
-};
+import { templatesCache } from '../src/constants/store';
+import { useCtxValue } from '../src/hooks/useCtxValue';
 
 const TemplateContext = createContext<ReturnType<typeof useCtxValue> | null>(null);
 
@@ -36,18 +17,17 @@ export const useTemplateContext = () => {
     return context;
 };
 
-export function TemplateProvider({ template }: { template: Template | undefined }) {
+export function TemplateProvider({ template, children }: PropsWithChildren<{ template: Template | undefined }>) {
     const value = useCtxValue(template);
     const { clientId } = useApplication();
-    const { session } = useSessionContext();
 
-    const RenderTemplate = template ? dynamic(() => loadTemplate(clientId, template.template, session), { ssr: false }) : null;
+    const RenderTemplate = template ? templatesCache.get(clientId)?.get(template.template) : undefined;
 
     if (!RenderTemplate) return null;
 
     return (
         <TemplateContext.Provider value={value}>
-            <RenderTemplate />
+            <RenderTemplate>{children}</RenderTemplate>
         </TemplateContext.Provider>
     );
 }

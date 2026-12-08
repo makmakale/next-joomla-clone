@@ -30,4 +30,5 @@ export const usersTable = p.pgTable(
 );
 
 export type User = typeof usersTable.$inferSelect;
+export type UserNoPass = Omit<User, 'password'>;
 export type NewUser = typeof usersTable.$inferInsert;

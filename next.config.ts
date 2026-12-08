@@ -38,6 +38,14 @@ const nextConfig: NextConfig = {
             },
         ];
     },
+    async rewrites() {
+        return [
+            {
+                source: '/administrator',
+                destination: '/administrator/cpanel',
+            },
+        ];
+    },
 };
 
 export default nextConfig;

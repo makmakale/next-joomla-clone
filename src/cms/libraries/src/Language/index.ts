@@ -1,10 +1,8 @@
-// provider
-export * from './provider/Language';
 // hooks
-export * from './src/hooks/Language/useCtxValue';
-export * from './src/hooks/Translation/useTranslations';
+export * from './src/hooks/useLanguage';
+export * from './src/hooks/useTranslations';
 // actions
-export * from '@/libraries/src/Language/src/actions/actions';
-export * from '@/libraries/src/Language/src/actions/serverActions';
+export * from './src/actions/actions';
+export * from './src/actions/serverActions';
 // types
 export * from './src/types';
