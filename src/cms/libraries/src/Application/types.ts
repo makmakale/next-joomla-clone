@@ -1,4 +1,4 @@
-import type { Locale, LocaleMetadata, Messages } from '@/libraries/src/Language';
+import type { Locale, LocaleMetadata } from '@/libraries/src/Language';
 
 export interface ApplicationProps {
     clientId: number;
@@ -6,7 +6,6 @@ export interface ApplicationProps {
     locale: {
         language: Locale;
         metadata: LocaleMetadata | undefined;
-        messages: Messages;
     };
     initialQuery?: Record<string, unknown>;
     session?: unknown | null;
