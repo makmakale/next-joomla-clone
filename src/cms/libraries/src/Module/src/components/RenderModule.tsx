@@ -1,13 +1,11 @@
 'use client';
 
-import type { ModuleByName } from '@/cms/administrator/components/com_login';
+import type { ModuleByName } from '@/cms/administrator/components/com_login/api';
 
 import { useApplication } from '@/libraries/src/Application';
+import AdministratorModulesStore from '@/libraries/src/Module/store/AdministratorModulesStore';
 
 import get from 'lodash/get';
-
-import dynamic from 'next/dynamic';
-import { Fragment } from 'react';
 
 export const RenderModule = <T extends ModuleByName | null | undefined>({
     module,
@@ -24,51 +22,11 @@ export const RenderModule = <T extends ModuleByName | null | undefined>({
     if (get(attribs, 'contentOnly')) {
         return module.content;
     }
+    const store = name === 'administrator' ? AdministratorModulesStore : new Map();
 
-    const RenderComponent = dynamic(() => renderRawLayout(name, module.module), { ssr: false });
+    const RenderComponent = store.get(module.module);
 
-    if (RenderComponent) return <RenderComponent />;
+    if (RenderComponent) return <RenderComponent module={module} />;
 
-    return (
-        <div>
-            <pre>{JSON.stringify(module, null, 2)}</pre>
-        </div>
-    );
+    return null;
 };
-
-async function renderRawLayout(clientName: string, modName: string) {
-    switch (clientName) {
-        case 'administrator': {
-            try {
-                const mod = await import(`@/cms/administrator/modules/${modName}`);
-
-                return mod?.default;
-            } catch {
-                throw new Error(`Module "/administrator/modules/${modName}" not found`);
-            }
-        }
-        case 'site': {
-            try {
-                const Provider = (
-                    await import(`@/cms/modules/${modName}/services/provider.tsx`).catch(() => ({
-                        default: Fragment,
-                    }))
-                ).default;
-                const layoutRes = await import(`@/cms/modules/${modName}/tmpl/default.tsx`);
-
-                const Layout = layoutRes?.default;
-
-                return () => (
-                    <Provider>
-                        <Layout />
-                    </Provider>
-                );
-            } catch {
-                throw new Error(`Module "/modules/${modName}/tmpl/default.tsx" not found`);
-            }
-        }
-
-        default:
-            return () => null;
-    }
-}

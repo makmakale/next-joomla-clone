@@ -1,9 +1,10 @@
 'use client';
 
-import { useApplication } from '@/libraries/src/Application';
+import ModulesStore from '@/libraries/src/Module/ModulesStore';
+import { useSyncExternalStore } from 'react';
 
 export const useModuleHelper = () => {
-    const { modules } = useApplication();
+    const modules = useSyncExternalStore(ModulesStore.subscribe, ModulesStore.getSnapshot, ModulesStore.getSnapshot);
 
     function getModules(position: string) {
         position = position.toLowerCase();

@@ -3,6 +3,8 @@ import { Application } from '@/libraries/src/Application';
 import { getLanguageMetadata, getLocale, loadMessages } from '@/libraries/src/Language';
 import { MessageProvider } from '@/libraries/src/Message/MessageProvider';
 import { getFlashMessages } from '@/libraries/src/Message/MessageStore.server';
+import { getModuleList } from '@/libraries/src/Module';
+import { ModulesProvider } from '@/libraries/src/Module/ModulesProvider';
 import { getAdminSession } from '@/libraries/src/Session';
 import { ThemeProvider } from '@/libraries/vendor/wrappers';
 import { redirect } from 'next/navigation';
@@ -22,6 +24,7 @@ export default async function Layout({ children }: LayoutProps<'/administrator'>
         <Application clientId={1} name="administrator" locale={{ language: locale, metadata, messages }} session={session}>
             <ThemeProvider defaultTheme="dark">
                 <MessageProvider initialMessages={await getFlashMessages()} />
+                <ModulesProvider initialModules={await getModuleList(1)} />
                 {children}
             </ThemeProvider>
         </Application>
