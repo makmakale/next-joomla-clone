@@ -1,9 +1,8 @@
 'use server';
 
-import { and, eq, inArray } from 'drizzle-orm';
-
 import { db, extensionsTable, modulesTable } from '@/libraries/services/database';
 import { getAdminSession } from '@/libraries/src/Session';
+import { and, eq, inArray } from 'drizzle-orm';
 
 export async function getModuleList(clientId: number) {
     const session = await getAdminSession();
@@ -39,3 +38,6 @@ export async function getModuleList(clientId: number) {
     // TODO: access
     // TODO: language
 }
+
+export type ModulesByClient = Awaited<ReturnType<typeof getModuleList>>;
+export type ModModuleType = Omit<ModulesByClient[number], 'params'> & { params: Record<string, unknown> };

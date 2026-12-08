@@ -1,4 +1,4 @@
-// import { RenderModule, useModuleHelper } from '@/libraries/src/Module';
+import { RenderModule, useModuleHelper } from '@/libraries/src/Module';
 
 export interface JIncludeModulesType {
     type: 'modules';
@@ -7,18 +7,14 @@ export interface JIncludeModulesType {
 }
 
 export function JIncludeModules({ name: position }: JIncludeModulesType) {
-    return <div>TODO: modules for {position}</div>;
-}
+    const { getModules } = useModuleHelper();
+    const modules = getModules(position);
 
-// export function JIncludeModules({ name: position }: JIncludeModulesType) {
-//     const { getModules } = useModuleHelper();
-//     const modules = getModules(position);
-//
-//     return (
-//         <>
-//             {modules?.map(module => (
-//                 <RenderModule key={module.id} module={module} />
-//             ))}
-//         </>
-//     );
-// }
+    return (
+        <>
+            {modules?.map(module => (
+                <RenderModule key={module.id} module={module} />
+            ))}
+        </>
+    );
+}
