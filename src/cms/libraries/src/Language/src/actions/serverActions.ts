@@ -1,14 +1,13 @@
 'use server';
 
+import { getClientName } from '@/libraries/services/application';
+import type { Locale, LocaleMetadata, Messages } from '@/libraries/src/Language';
+import { createTranslator } from '@/libraries/src/Language';
 import { revalidatePath } from 'next/cache';
 import { cookies, headers } from 'next/headers';
 
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-
-import { getClientName } from '@/libraries/services/application';
-import type { Locale, LocaleMetadata, Messages } from '@/libraries/src/Language';
-import { createTranslator } from '@/libraries/src/Language';
 
 export async function getLocaleFromHeaders() {
     const acceptLanguage = (await headers()).get('Accept-Language') ?? '';
@@ -26,7 +25,7 @@ export const setLocaleAsync = async (clientName: string, value: string): Promise
     revalidatePath(clientName === 'site' ? '/' : `/${clientName}`);
 };
 
-export async function loadMessages(namespace?: string | string[], lang?: Locale): Promise<Messages> {
+export async function loadDefaultMessages(lang?: Locale): Promise<Messages> {
     const client = await getClientName();
     const locale = lang ?? (await getLocale(client));
 
@@ -35,25 +34,34 @@ export async function loadMessages(namespace?: string | string[], lang?: Locale)
     // joomla
     const filePathDefault = path.join(basePath, locale, `joomla.json`);
     const contentDefault = await fs.readFile(filePathDefault, 'utf-8');
-    const messagesDefault = JSON.parse(contentDefault) as Messages;
+    const result = JSON.parse(contentDefault) as Messages;
 
-    if (!namespace?.length) return messagesDefault;
+    return result;
+}
+
+export async function loadMessages(namespace: string | string[], lang?: Locale): Promise<Messages> {
+    const client = await getClientName();
+    const locale = lang ?? (await getLocale(client));
+
+    const basePath = path.join(process.cwd(), 'src/cms', client === 'site' ? 'language' : `${client}/language`);
 
     // namespace
     const namespaceArr = Array.isArray(namespace) ? namespace : [namespace];
-    let result = messagesDefault;
+    let result = {};
     for (const name of namespaceArr) {
         const filePath = path.join(basePath, locale, `${name}.json`);
-        const content = await fs.readFile(filePath, 'utf-8');
-        const messages = JSON.parse(content) as Messages;
-        result = { ...result, ...messages };
+        try {
+            const content = await fs.readFile(filePath, 'utf-8');
+            const messages = JSON.parse(content) as Messages;
+            result = { ...result, ...messages };
+        } catch {}
     }
 
     return result;
 }
 
 export async function getTranslations(namespace?: string) {
-    const messages = await loadMessages(namespace);
+    const messages = namespace ? await loadMessages(namespace) : await loadDefaultMessages();
 
     return createTranslator(messages);
 }

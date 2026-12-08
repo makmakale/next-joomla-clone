@@ -1,14 +1,15 @@
 'use client';
 
-import { useMemo } from 'react';
-
-import { useApplication } from '@/libraries/src/Application';
 import { createTranslator } from '@/libraries/src/Language';
+import TranslationStore from '@/libraries/src/Language/TranslationStore';
+import { useMemo, useSyncExternalStore } from 'react';
 
 export function useTranslations() {
-    const {
-        language: { messages },
-    } = useApplication();
+    const translations = useSyncExternalStore(
+        TranslationStore.subscribe,
+        TranslationStore.getSnapshot,
+        TranslationStore.getSnapshot,
+    );
 
-    return useMemo(() => createTranslator(messages), [messages]);
+    return useMemo(() => createTranslator(translations), [translations]);
 }

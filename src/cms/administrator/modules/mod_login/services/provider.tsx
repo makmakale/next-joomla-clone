@@ -1,3 +1,4 @@
+import type { ModModuleType } from '@/libraries/src/Module';
 import type { PropsWithChildren } from 'react';
 import { createContext, useContext } from 'react';
 import { useDispatcher } from '../src/Dispatcher/Dispatcher';
@@ -11,8 +12,8 @@ export const useModLogin = () => {
     return context;
 };
 
-export default function ModLoginProvider({ children }: PropsWithChildren) {
-    const value = useDispatcher();
+export default function ModLoginProvider({ children, module }: PropsWithChildren<{ module: ModModuleType }>) {
+    const value = useDispatcher(module);
 
     return <ModLoginContext.Provider value={value}>{children}</ModLoginContext.Provider>;
 }

@@ -1,16 +1,10 @@
 'use client';
 
+import type { Locale, LocaleMetadata } from '@/libraries/src/Language';
+import { setLocaleAsync } from '@/libraries/src/Language';
 import { useCallback, useLayoutEffect } from 'react';
 
-import type { Locale, LocaleMetadata, Messages } from '@/libraries/src/Language';
-import { setLocaleAsync } from '@/libraries/src/Language';
-
-export const useLanguage = (props: {
-    language: Locale;
-    metadata: LocaleMetadata | undefined;
-    storageKey: string;
-    messages: Messages;
-}) => {
+export const useLanguage = (props: { language: Locale; metadata: LocaleMetadata | undefined; storageKey: string }) => {
     const { language, metadata, storageKey } = props;
 
     useLayoutEffect(() => {
