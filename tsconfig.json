@@ -20,7 +20,6 @@
         ],
         "paths": {
             "@/*": ["./src/*"],
-            "@/cms/*": ["./src/cms/*"],
             "@/libraries/*": ["./src/cms/libraries/*"]
         }
     },

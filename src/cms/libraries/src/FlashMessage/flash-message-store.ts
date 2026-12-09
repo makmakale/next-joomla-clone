@@ -1,13 +1,13 @@
 'use client';
 
-import { enqueueMessage, removeMessage } from '@/libraries/src/Message/MessageStore.server';
+import { enqueueMessage } from '@/libraries/src/FlashMessage';
 
 export type FlashMessage = { id: string; type: string; message: string };
 
 let messages: FlashMessage[] = [];
 let listeners: (() => void)[] = [];
 
-const MessageStore = {
+export const FlashMessageStore = {
     hydrate(initial: FlashMessage[]) {
         messages = initial;
         emitChange();
@@ -26,7 +26,8 @@ const MessageStore = {
         enqueueMessage(msg, type).then(emitChange);
     },
     removeMessage(id: string) {
-        removeMessage(id).then(emitChange);
+        messages = messages.filter(message => message.id !== id);
+        emitChange();
     },
 };
 
@@ -36,5 +37,3 @@ function emitChange() {
         listener();
     }
 }
-
-export default MessageStore;

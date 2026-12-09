@@ -1,9 +1,8 @@
 'use server';
 
-import type { FlashMessage } from '@/libraries/src/Message/MessageStore';
+import type { FlashMessage } from '@/libraries/src/FlashMessage';
+import { FLASH_COOKIES_KEY } from '@/libraries/src/FlashMessage';
 import { cookies } from 'next/headers';
-
-const FLASH_COOKIES_KEY = 'joomla.flash.messages';
 
 export const getFlashMessages = async (): Promise<FlashMessage[]> => {
     const cookieStore = await cookies();

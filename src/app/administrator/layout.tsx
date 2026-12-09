@@ -1,9 +1,8 @@
 import { isInstalled } from '@/libraries/services/configuration';
 import { Application } from '@/libraries/src/Application';
+import { FlashMessageProvider, getFlashMessages } from '@/libraries/src/FlashMessage';
 import { getLanguageMetadata, getLocale, loadDefaultMessages } from '@/libraries/src/Language';
 import { TranslationProvider } from '@/libraries/src/Language/TranslationProvider';
-import { MessageProvider } from '@/libraries/src/Message/MessageProvider';
-import { getFlashMessages } from '@/libraries/src/Message/MessageStore.server';
 import { getModuleList } from '@/libraries/src/Module';
 import { ModulesProvider } from '@/libraries/src/Module/ModulesProvider';
 import { getAdminSession } from '@/libraries/src/Session';
@@ -25,7 +24,7 @@ export default async function Layout({ children }: LayoutProps<'/administrator'>
         <Application clientId={1} name="administrator" locale={{ language: locale, metadata }} session={session}>
             <ThemeProvider defaultTheme="dark">
                 <TranslationProvider initialMessages={translations} />
-                <MessageProvider initialMessages={await getFlashMessages()} />
+                <FlashMessageProvider initialMessages={await getFlashMessages()} />
                 <ModulesProvider initialModules={await getModuleList(1)} />
                 {children}
             </ThemeProvider>

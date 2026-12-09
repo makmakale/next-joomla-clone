@@ -3,7 +3,7 @@
 import { type ComLoginData, type ComLoginFormState, ComLoginSchema } from '@/cms/administrator/components/com_login/api';
 import { adminAppLoginAsync } from '@/cms/libraries/src/Application/AdministratorApplication';
 import { db, extensionsTable, modulesTable } from '@/libraries/services/database';
-import { enqueueMessage } from '@/libraries/src/Message/MessageStore.server';
+import { enqueueMessage } from '@/libraries/src/FlashMessage';
 import * as orm from 'drizzle-orm';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
