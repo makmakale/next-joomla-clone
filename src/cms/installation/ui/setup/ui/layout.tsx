@@ -1,14 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
-
-import {
-    InstallationView,
-    type InstallationViewProps,
-    SetupSteps,
-    setupFields,
-    useInstallationContext,
-} from '@/cms/installation';
+import { InstallationView, type InstallationViewProps, setupFields, SetupSteps, useInstallationContext } from '@/installation';
 
 import JIcon from '@/libraries/shared/components/Icon';
 import JText from '@/libraries/shared/components/Text';
@@ -18,6 +10,7 @@ import { Progress, ProgressLabel, ProgressValue } from '@/libraries/shared/shadc
 import { useApplication } from '@/libraries/src/Application';
 import JForm from '@/libraries/src/Form/Form';
 import FormField from '@/libraries/src/Form/FormField';
+import { cn } from 'cn';
 
 import { LanguageSelect } from './languageSelect';
 

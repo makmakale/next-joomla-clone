@@ -1,10 +1,9 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
-
-import { RemoveSteps } from '@/cms/installation';
+import { RemoveSteps } from '@/installation';
 
 import { useQueryString } from '@/libraries/shared/hooks/useQueryString';
+import { useSearchParams } from 'next/navigation';
 
 export const useRemoveModel = () => {
     const searchParams = useSearchParams();

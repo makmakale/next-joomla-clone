@@ -1,9 +1,8 @@
 'use client';
 
-import { type PropsWithChildren, createContext, use } from 'react';
-
 import { useCtxValue } from '@/libraries/src/Application/model/hooks';
 import type { ApplicationProps } from '@/libraries/src/Application/types';
+import { createContext, type PropsWithChildren, use } from 'react';
 
 const ApplicationContext = createContext<ReturnType<typeof useCtxValue> | null>(null);
 

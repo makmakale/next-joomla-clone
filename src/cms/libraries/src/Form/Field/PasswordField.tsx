@@ -1,19 +1,18 @@
-import { useState } from 'react';
-
-import { Controller, useFormContext } from 'react-hook-form';
-
 import JIcon from '@/libraries/shared/components/Icon';
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from '@/libraries/shared/shadcn/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/libraries/shared/shadcn/ui/input-group';
 import { useJFormContext } from '@/libraries/src/Form/Form';
 import type { PasswordFieldProps } from '@/libraries/src/Form/FormField.types';
-import { useTranslations } from '@/libraries/src/Language';
+import { useLanguage } from '@/libraries/src/Language';
+import { useState } from 'react';
+
+import { Controller, useFormContext } from 'react-hook-form';
 
 const TextField = ({ name, label, description, className, required, ...props }: PasswordFieldProps) => {
     const [showPassword, setShowPassword] = useState(false);
 
     const { control } = useFormContext();
-    const t = useTranslations();
+    const { Text } = useLanguage();
 
     const { getFieldError } = useJFormContext();
     const errorMsg = getFieldError(name);
@@ -28,9 +27,9 @@ const TextField = ({ name, label, description, className, required, ...props }: 
             render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                     <FieldContent>
-                        {!!label && <FieldLabel htmlFor={name}>{t(label)}</FieldLabel>}
-                        {!!description && <FieldDescription>{t(description)}</FieldDescription>}
-                        {fieldState.invalid && !!errorMsg && <FieldError>{t(errorMsg)}</FieldError>}
+                        {!!label && <FieldLabel htmlFor={name}>{Text(label)}</FieldLabel>}
+                        {!!description && <FieldDescription>{Text(description)}</FieldDescription>}
+                        {fieldState.invalid && !!errorMsg && <FieldError>{Text(errorMsg)}</FieldError>}
                     </FieldContent>
 
                     <InputGroup>

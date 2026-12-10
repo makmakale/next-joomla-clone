@@ -1,7 +1,7 @@
 'use server';
 
-import type { NewUpdate } from '@/libraries/services/database';
-import { db, updatesTable } from '@/libraries/services/database';
+import type { NewUpdate } from '@/libraries/vendor/joomla/database';
+import { db, updatesTable } from '@/libraries/vendor/joomla/database';
 
 const FAKE_UPDATES: NewUpdate[] = [
     {

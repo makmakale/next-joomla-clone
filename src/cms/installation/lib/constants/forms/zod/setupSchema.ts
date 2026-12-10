@@ -1,6 +1,5 @@
+import { SetupSteps } from '@/installation';
 import { z } from 'zod';
-
-import { SetupSteps } from '@/cms/installation';
 
 export const setupSchema = z.object({
     language: z.string(),

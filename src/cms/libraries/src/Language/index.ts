@@ -1,8 +1,6 @@
-// hooks
-export * from './src/hooks/useLanguage';
-export * from './src/hooks/useTranslations';
-// actions
-export * from './src/actions/actions';
-export * from './src/actions/serverActions';
-// types
-export * from './src/types';
+export * from './model/provider/language-provider';
+export * from './model/hooks/useLanguage';
+export * from './lib/helpers/createTranslator';
+export * from './model/includes/load-translations';
+export * from './types';
+export * from './api/language.api';

@@ -1,10 +1,9 @@
 'use client';
 
+import type { InstallationApplicationProps } from '@/installation';
+import { useInstallationContextValue } from '@/installation';
 import type { PropsWithChildren } from 'react';
 import { createContext, use } from 'react';
-
-import { useInstallationContextValue } from '@/cms/installation';
-import type { InstallationApplicationProps } from '@/cms/installation';
 
 const InstallationContext = createContext<ReturnType<typeof useInstallationContextValue> | null>(null);
 

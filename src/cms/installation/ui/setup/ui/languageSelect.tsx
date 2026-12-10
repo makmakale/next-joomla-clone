@@ -1,8 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-
-import { useInstallationContext } from '@/cms/installation';
+import { useInstallationContext } from '@/installation';
 
 import JIcon from '@/libraries/shared/components/Icon';
 import JText from '@/libraries/shared/components/Text';
@@ -12,6 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTrigger } from '@/libraries/
 import { FieldGroup, FieldLegend } from '@/libraries/shared/shadcn/ui/field';
 import { useApplication } from '@/libraries/src/Application';
 import FormField from '@/libraries/src/Form/FormField';
+import { useState } from 'react';
 
 export const LanguageSelect = () => {
     const { languageOptions } = useInstallationContext();

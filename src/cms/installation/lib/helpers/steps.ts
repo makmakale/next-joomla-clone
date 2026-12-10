@@ -1,4 +1,4 @@
-import { RemoveSteps, SetupSteps } from '@/cms/installation';
+import { RemoveSteps, SetupSteps } from '@/installation';
 
 export const isValidSetupStep = (step?: string | unknown) =>
     step ? Object.values(SetupSteps).includes(step as SetupSteps) : false;

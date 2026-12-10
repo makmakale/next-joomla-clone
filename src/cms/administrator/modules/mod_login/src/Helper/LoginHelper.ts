@@ -1,17 +1,15 @@
 'use client';
 
-import { type ComLoginFormState, login } from '@/cms/administrator/components/com_login/api';
-import { useApplication } from '@/libraries/src/Application';
 import { createLanguageList } from '@/libraries/src/Helper/LanguageHelper';
+import { useLanguage } from '@/libraries/src/Language';
 import { useQuery } from '@tanstack/react-query';
+import { type ComLoginFormState, login } from 'joomla/cms/administrator/components/com_login/api';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useActionState } from 'react';
 
 export const useLoginHelper = () => {
     const searchParams = useSearchParams();
-    const {
-        language: { language },
-    } = useApplication();
+    const { language } = useLanguage();
     const pathname = usePathname();
 
     const [state, dispatchAction, isPending] = useActionState<ComLoginFormState, FormData>(login, {

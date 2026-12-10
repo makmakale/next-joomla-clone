@@ -1,6 +1,6 @@
 'use client';
 
-import { type InstallationApplicationProps, useRemoveModel, useSetupModel } from '@/cms/installation';
+import { type InstallationApplicationProps, useRemoveModel, useSetupModel } from '@/installation';
 
 import { useLanguageModel } from './useLanguageModel';
 

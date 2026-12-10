@@ -1,14 +1,12 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
 import { getConfiguration } from '@/libraries/services/configuration';
 import type { ApplicationProps } from '@/libraries/src/Application/types';
 import { useRegistry } from '@/libraries/src/HTML/Registry';
-import { useLanguage } from '@/libraries/src/Language';
 import { getModuleList } from '@/libraries/src/Module';
 
-import { useQuery } from '@tanstack/react-query';
-
-export const useCtxValue = ({ initialQuery, locale, ...props }: ApplicationProps) => {
+export const useCtxValue = ({ initialQuery, ...props }: ApplicationProps) => {
     const themeStorageKey = `web.theme.${props.name}`;
     const sessionStorageKey = `web.session.${props.name}`;
 
@@ -18,10 +16,6 @@ export const useCtxValue = ({ initialQuery, locale, ...props }: ApplicationProps
     });
 
     const search = useRegistry(initialQuery);
-    const language = useLanguage({
-        storageKey: `web.locale.${props.name}`,
-        ...locale,
-    });
 
     const { data: modules = [] } = useQuery({
         queryKey: ['get_client_modules', props.clientId],
@@ -32,7 +26,6 @@ export const useCtxValue = ({ initialQuery, locale, ...props }: ApplicationProps
         themeStorageKey,
         sessionStorageKey,
         ...props,
-        language,
         search,
         config: config!,
         modules,

@@ -1,6 +1,5 @@
+import { db, extensionsTable, templateStyles } from '@/libraries/vendor/joomla/database';
 import * as orm from 'drizzle-orm';
-
-import { db, extensionsTable, templateStyles } from '@/libraries/services/database';
 
 import type { Template } from '../types';
 

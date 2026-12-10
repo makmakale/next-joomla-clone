@@ -1,7 +1,7 @@
 'use server';
 
-import JConfig from '@/configuration';
-import type { Session } from '@/libraries/services/database';
+import JConfig from 'joomla/configuration';
+import type { Session } from '@/libraries/vendor/joomla/database';
 import { jwtVerify, SignJWT } from 'jose';
 import { cookies } from 'next/headers';
 

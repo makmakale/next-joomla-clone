@@ -11,7 +11,7 @@ import {
     useSidebar,
 } from '@/libraries/shared/shadcn/ui/sidebar';
 import { useApplication } from '@/libraries/src/Application';
-import { useTranslations } from '@/libraries/src/Language';
+import { useLanguage } from '@/libraries/src/Language';
 
 import { cn } from 'cn';
 import Image from 'next/image';
@@ -23,7 +23,7 @@ import loginLogo from './images/logos/login.svg';
 
 const AtumLogin = ({ children }: PropsWithChildren) => {
     const { config } = useApplication();
-    const t = useTranslations();
+    const { Text } = useLanguage();
     const { open } = useSidebar();
 
     if (!config) return null;
@@ -35,7 +35,7 @@ const AtumLogin = ({ children }: PropsWithChildren) => {
                     <div className={cn('flex h-full items-center', { 'justify-center': !open })}>
                         <Image
                             src={open ? brandLarge : brandSmall}
-                            alt={t('TPL_ATUM_BACK_TO_CONTROL_PANEL')}
+                            alt={Text('TPL_ATUM_BACK_TO_CONTROL_PANEL')}
                             loading="eager"
                             decoding="async"
                         />
@@ -46,7 +46,7 @@ const AtumLogin = ({ children }: PropsWithChildren) => {
                     <SidebarGroup>
                         <div className="mbs-25 flex-auto text-center">
                             <h1>{config.siteName as string}</h1>
-                            <h2>{t('TPL_ATUM_BACKEND_LOGIN')}</h2>
+                            <h2>{Text('TPL_ATUM_BACKEND_LOGIN')}</h2>
                         </div>
                     </SidebarGroup>
                 </SidebarContent>

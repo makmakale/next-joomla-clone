@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from 'cn';
 import {
     Select as UISelect,
     SelectContent,
@@ -8,7 +9,6 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/libraries/shared/shadcn/ui/select';
-import { cn } from 'cn';
 
 type SelectProps = {
     id?: string;

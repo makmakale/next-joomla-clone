@@ -1,8 +1,7 @@
 'use server';
 
+import { db, extensionsTable } from '@/libraries/vendor/joomla/database';
 import { eq } from 'drizzle-orm';
-
-import { db, extensionsTable } from '@/libraries/services/database';
 
 import isEmpty from 'lodash/isEmpty';
 

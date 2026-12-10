@@ -1,5 +1,5 @@
-import type { InstallView } from '@/cms/installation';
-import { INSTALL_VIEWS } from '@/cms/installation';
+import type { InstallView } from 'joomla/cms/installation';
+import { INSTALL_VIEWS } from 'joomla/cms/installation';
 
 const Page = async ({ params }: PageProps<'/installation/[view]'>) => {
     const { view } = await params;

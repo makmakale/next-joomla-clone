@@ -13,7 +13,7 @@ import {
     useSidebar,
 } from '@/libraries/shared/shadcn/ui/sidebar';
 import { useApplication } from '@/libraries/src/Application';
-import { useTranslations } from '@/libraries/src/Language';
+import { useLanguage } from '@/libraries/src/Language';
 
 import { cn } from 'cn';
 import Image from 'next/image';
@@ -24,7 +24,7 @@ import brandSmall from './images/logos/brand-small.svg';
 
 const Atum = ({ children }: PropsWithChildren) => {
     const { config } = useApplication();
-    const t = useTranslations();
+    const { Text } = useLanguage();
     const { open, toggleSidebar } = useSidebar();
 
     if (!config) return null;
@@ -36,7 +36,7 @@ const Atum = ({ children }: PropsWithChildren) => {
                     <div className={cn('flex h-full items-center', { 'justify-center': !open })}>
                         <Image
                             src={open ? brandLarge : brandSmall}
-                            alt={t('TPL_ATUM_BACK_TO_CONTROL_PANEL')}
+                            alt={Text('TPL_ATUM_BACK_TO_CONTROL_PANEL')}
                             loading="eager"
                             decoding="async"
                         />
@@ -49,7 +49,7 @@ const Atum = ({ children }: PropsWithChildren) => {
                             <SidebarMenuItem>
                                 <SidebarMenuButton onClick={toggleSidebar}>
                                     <JIcon icon={open ? 'toggle-on' : 'toggle-off'} />
-                                    {t('JTOGGLE_SIDEBAR_MENU')}
+                                    {Text('JTOGGLE_SIDEBAR_MENU')}
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
                         </SidebarMenu>

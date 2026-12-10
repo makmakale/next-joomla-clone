@@ -1,25 +1,25 @@
 {
-  "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "base-lyra",
-  "rsc": true,
-  "tsx": true,
-  "tailwind": {
-    "config": "",
-    "css": "src/cms/libraries/shared/shadcn/globals.css",
-    "baseColor": "neutral",
-    "cssVariables": true,
-    "prefix": ""
-  },
-  "iconLibrary": "lucide",
-  "rtl": true,
-  "aliases": {
-    "components": "@/cms/libraries/shared/shadcn",
-    "utils": "@/cms/libraries/shared/shadcn/utils",
-    "ui": "@/cms/libraries/shared/shadcn/ui",
-    "lib": "@/cms/libraries/shared/shadcn",
-    "hooks": "@/cms/libraries/shared/shadcn/hooks"
-  },
-  "menuColor": "default",
-  "menuAccent": "subtle",
-  "registries": {}
+    "$schema": "https://ui.shadcn.com/schema.json",
+    "style": "base-lyra",
+    "rsc": true,
+    "tsx": true,
+    "tailwind": {
+        "config": "",
+        "css": "src/cms/libraries/shared/shadcn/globals.css",
+        "baseColor": "neutral",
+        "cssVariables": true,
+        "prefix": ""
+    },
+    "iconLibrary": "lucide",
+    "rtl": true,
+    "aliases": {
+        "components": "src/cms/libraries/shared/shadcn",
+        "utils": "src/cms/libraries/shared/shadcn/utils",
+        "ui": "src/cms/libraries/shared/shadcn/ui",
+        "lib": "src/cms/libraries/shared/shadcn",
+        "hooks": "src/cms/libraries/shared/shadcn/hooks"
+    },
+    "menuColor": "default",
+    "menuAccent": "subtle",
+    "registries": {}
 }

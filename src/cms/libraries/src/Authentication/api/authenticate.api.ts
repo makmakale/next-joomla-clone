@@ -1,11 +1,11 @@
 'use server';
 
-import * as UserHelper from '@/cms/libraries/src/User/UserHelper';
-import { db, type User, usersTable } from '@/libraries/services/database';
 import type { AuthenticateResponse, CredentialOptions, Credentials } from '@/libraries/src/Authentication';
 import { AUTH_STATUS } from '@/libraries/src/Authentication/constants/statuses';
 import { getTranslations } from '@/libraries/src/Language';
 import { createSessionRecord } from '@/libraries/src/Session/MetadataManager';
+import * as UserHelper from '@/libraries/src/User/UserHelper';
+import { db, type User, usersTable } from '@/libraries/vendor/joomla/database';
 import { eq } from 'drizzle-orm';
 
 export async function authenticate(credentials: Credentials, options?: CredentialOptions): Promise<AuthenticateResponse> {

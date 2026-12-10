@@ -1,8 +1,8 @@
 'use server';
 
-import configurationDist from '@/cms/installation/configuration-dist';
+import configurationDist from '@/installation/configuration-dist';
 
-import { cmsConfigTable, db } from '@/libraries/services/database';
+import { cmsConfigTable, db } from '@/libraries/vendor/joomla/database';
 
 const GLOBAL_CONFIG_KEY = 'global-config';
 

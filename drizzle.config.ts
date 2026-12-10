@@ -1,12 +1,12 @@
 import 'dotenv/config';
-
-import JConfig from '@/configuration';
 import type { Config } from 'drizzle-kit';
 import { defineConfig } from 'drizzle-kit';
 
+import JConfig from './src/configuration';
+
 export default defineConfig({
-    schema: './src/cms/libraries/services/database/schema/index.ts',
-    out: './src/cms/libraries/services/database/migrations',
+    schema: './src/cms/libraries/vendor/joomla/database/schema/index.ts',
+    out: './src/cms/libraries/vendor/joomla/database/migrations',
     dialect: 'postgresql',
     dbCredentials: {
         host: JConfig.dbHost,

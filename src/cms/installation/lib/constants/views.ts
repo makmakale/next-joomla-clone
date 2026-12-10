@@ -1,4 +1,4 @@
-import { InstallationView, RemoveView, SetupView } from '@/cms/installation';
+import { InstallationView, RemoveView, SetupView } from 'joomla/cms/installation';
 
 export const INSTALL_VIEWS = {
     [InstallationView.Setup]: SetupView,

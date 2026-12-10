@@ -1,7 +1,7 @@
 'use server';
 
 import { getClientName } from '@/libraries/services/application';
-import type { Locale, LocaleMetadata, Messages } from '@/libraries/src/Language';
+import type { Locale, LocaleMetadata, Translations } from '@/libraries/src/Language';
 import { createTranslator } from '@/libraries/src/Language';
 import { revalidatePath } from 'next/cache';
 import { cookies, headers } from 'next/headers';
@@ -25,43 +25,55 @@ export const setLocaleAsync = async (clientName: string, value: string): Promise
     revalidatePath(clientName === 'site' ? '/' : `/${clientName}`);
 };
 
-export async function loadDefaultMessages(lang?: Locale): Promise<Messages> {
+const getLanguagePath = (client: string) =>
+    path.join(process.cwd(), 'src/cms', client === 'site' ? 'language' : `${client}/language`);
+const getFileContent = async (basePath: string, locale: string, fileName: string) => {
+    try {
+        const filePathDefault = path.join(basePath, locale, `${fileName}.json`);
+        const contentDefault = await fs.readFile(filePathDefault, 'utf-8');
+
+        return JSON.parse(contentDefault) as Translations;
+    } catch {
+        try {
+            const filePathDefault = path.join(basePath, 'en-GB', `${fileName}.json`);
+            const contentDefault = await fs.readFile(filePathDefault, 'utf-8');
+
+            return JSON.parse(contentDefault) as Translations;
+        } catch {
+            return {};
+        }
+    }
+};
+
+export async function loadDefaultMessages(lang?: Locale): Promise<Translations> {
     const client = await getClientName();
     const locale = lang ?? (await getLocale(client));
 
-    const basePath = path.join(process.cwd(), 'src/cms', client === 'site' ? 'language' : `${client}/language`);
+    const basePath = getLanguagePath(client);
 
-    // joomla
-    const filePathDefault = path.join(basePath, locale, `joomla.json`);
-    const contentDefault = await fs.readFile(filePathDefault, 'utf-8');
-    const result = JSON.parse(contentDefault) as Messages;
-
-    return result;
+    return getFileContent(basePath, locale, 'joomla');
 }
 
-export async function loadMessages(namespace: string | string[], lang?: Locale): Promise<Messages> {
+export async function loadMessages(namespace: string | string[], lang?: Locale): Promise<Translations> {
     const client = await getClientName();
     const locale = lang ?? (await getLocale(client));
 
-    const basePath = path.join(process.cwd(), 'src/cms', client === 'site' ? 'language' : `${client}/language`);
+    const basePath = getLanguagePath(client);
 
     // namespace
     const namespaceArr = Array.isArray(namespace) ? namespace : [namespace];
     let result = {};
     for (const name of namespaceArr) {
-        const filePath = path.join(basePath, locale, `${name}.json`);
-        try {
-            const content = await fs.readFile(filePath, 'utf-8');
-            const messages = JSON.parse(content) as Messages;
-            result = { ...result, ...messages };
-        } catch {}
+        const messages = await getFileContent(basePath, locale, name);
+        result = { ...result, ...messages };
     }
 
     return result;
 }
 
 export async function getTranslations(namespace?: string) {
-    const messages = namespace ? await loadMessages(namespace) : await loadDefaultMessages();
+    const defaultMessages = await loadDefaultMessages();
+    const messages = namespace ? { ...defaultMessages, ...(await loadMessages(namespace)) } : defaultMessages;
 
     return createTranslator(messages);
 }
@@ -69,14 +81,14 @@ export async function getTranslations(namespace?: string) {
 export async function getLanguageMetadata(clientName: string, locale: string): Promise<LocaleMetadata | undefined> {
     try {
         const res = await import(
-            `@/cms/${clientName === 'site' ? 'language' : `${clientName}/language`}/${locale}/langmetadata.json`
+            `joomla/${clientName === 'site' ? 'language' : `${clientName}/language`}/${locale}/langmetadata.json`
         );
 
         return res?.default?.metadata;
     } catch {
         try {
             const res = await import(
-                `@/cms/${clientName === 'site' ? 'language' : `${clientName}/language`}/en-GB/langmetadata.json`
+                `joomla/${clientName === 'site' ? 'language' : `${clientName}/language`}/en-GB/langmetadata.json`
             );
 
             return res?.default?.metadata;

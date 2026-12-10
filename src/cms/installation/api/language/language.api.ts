@@ -1,16 +1,15 @@
 'use server';
 
+import { getUpdates } from '@/installation';
+import { getTranslations } from '@/libraries/src/Language';
+
+import { db, extensionsTable, updatesTable } from '@/libraries/vendor/joomla/database';
 import * as p from 'drizzle-orm';
+import isEmpty from 'lodash/isEmpty';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-import { getUpdates } from '@/cms/installation';
-
-import { db, extensionsTable, updatesTable } from '@/libraries/services/database';
-import { getTranslations } from '@/libraries/src/Language';
-
 import type { InstalledLanguages, LanguageList, LanguageOptions } from './language.types';
-import isEmpty from 'lodash/isEmpty';
 
 /**
  * Get languages list from language folder.
@@ -96,7 +95,7 @@ export async function getInstalledLangs(clientName = 'administrator'): Promise<I
     const data = [];
 
     for (const lang of langlist) {
-        const file = `@/cms/installation/language/${lang.element}/langmetadata.json`;
+        const file = `@/installation/language/${lang.element}/langmetadata.json`;
         try {
             const info = (await import(file))?.default;
 

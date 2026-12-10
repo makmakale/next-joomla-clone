@@ -1,6 +1,6 @@
 'use client';
 
-import { RemoveSteps, useInstallationContext } from '@/cms/installation';
+import { RemoveSteps, useInstallationContext } from '@/installation';
 
 import JIcon from '@/libraries/shared/components/Icon';
 import JText from '@/libraries/shared/components/Text';

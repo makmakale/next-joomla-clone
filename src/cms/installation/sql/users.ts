@@ -1,9 +1,9 @@
 'use server';
 
-import type { SetupSchema } from '@/cms/installation/lib';
-
-import { db, usersTable } from '@/libraries/services/database';
+import type { SetupSchema } from '@/installation/lib';
 import { hashPassword } from '@/libraries/src/User/UserHelper';
+
+import { db, usersTable } from '@/libraries/vendor/joomla/database';
 
 import isEmpty from 'lodash/isEmpty';
 

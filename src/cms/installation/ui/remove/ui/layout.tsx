@@ -1,16 +1,15 @@
 'use client';
 
-import { cn } from 'cn';
-
-import { InstallationView, type InstallationViewProps, RemoveSteps, useInstallationContext } from '@/cms/installation';
-import { InstallLanguages } from '@/cms/installation/ui/remove/ui/installLanguages';
-import Recommended from '@/cms/installation/ui/remove/ui/recommended';
+import { InstallationView, type InstallationViewProps, RemoveSteps, useInstallationContext } from '@/installation';
+import { InstallLanguages } from '@/installation/ui/remove/ui/installLanguages';
+import Recommended from '@/installation/ui/remove/ui/recommended';
 
 import JIcon from '@/libraries/shared/components/Icon';
 import JText from '@/libraries/shared/components/Text';
 import { Button } from '@/libraries/shared/shadcn/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
 import { useApplication } from '@/libraries/src/Application';
+import { cn } from 'cn';
 
 import { DefaultLanguages } from './defaultLanguages';
 

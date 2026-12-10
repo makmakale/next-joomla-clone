@@ -1,6 +1,6 @@
 'use client';
 
-import { install } from '@/cms/installation';
+import { install } from '@/installation';
 
 import { useMutation } from '@tanstack/react-query';
 

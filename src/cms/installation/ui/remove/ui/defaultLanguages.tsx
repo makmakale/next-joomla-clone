@@ -1,10 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-
-import { cn } from 'cn';
-
-import { useInstallationContext } from '@/cms/installation';
+import { useInstallationContext } from '@/installation';
 
 import JText from '@/libraries/shared/components/Text';
 import { Button } from '@/libraries/shared/shadcn/ui/button';
@@ -19,6 +15,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/libraries/shared/shadcn/ui/table';
+
+import { cn } from 'cn';
+import { useState } from 'react';
 
 export const DefaultLanguages = () => {
     const { installedLanguages } = useInstallationContext();

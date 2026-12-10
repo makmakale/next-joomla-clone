@@ -1,10 +1,10 @@
 'use server';
 
 import * as orm from 'drizzle-orm';
-
-import { db, extensionsTable } from '@/libraries/services/database';
 import type { GetInstalledLanguages, InstalledLanguage, LanguageListFn } from '@/libraries/src/Helper/LanguageHelper';
 import { JPATH_ADMINISTRATOR, JPATH_BASE } from '@/libraries/vendor/constants';
+
+import { db, extensionsTable } from '@/libraries/vendor/joomla/database';
 
 export const createLanguageList: LanguageListFn = async (
     actualLanguage,
@@ -53,8 +53,8 @@ export async function getInstalledLanguages({
 
     for (const lang of installedLanguages) {
         const metafile = (
-            await import(`@/cms/administrator/language/${lang.element}/langmetadata.json`).catch(
-                () => import(`@/cms/administrator/language/${lang.element}/${lang.element}.json`),
+            await import(`joomla/cms/administrator/language/${lang.element}/langmetadata.json`).catch(
+                () => import(`joomla/cms/administrator/language/${lang.element}/${lang.element}.json`),
             )
         )?.default;
 

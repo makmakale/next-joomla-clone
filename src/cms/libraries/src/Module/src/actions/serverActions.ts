@@ -1,8 +1,8 @@
 'use server';
 
-import { db, extensionsTable, modulesTable } from '@/libraries/services/database';
-import { getAdminSession } from '@/libraries/src/Session';
 import { and, eq, inArray } from 'drizzle-orm';
+import { getAdminSession } from '@/libraries/src/Session';
+import { db, extensionsTable, modulesTable } from '@/libraries/vendor/joomla/database';
 
 export async function getModuleList(clientId: number) {
     const session = await getAdminSession();

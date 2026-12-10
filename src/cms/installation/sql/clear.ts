@@ -18,10 +18,10 @@ import {
     updatesTable,
     userGroupsTable,
     viewLevelsTable,
+    workflowsTable,
     workflowStagesTable,
     workflowTransitionsTable,
-    workflowsTable,
-} from '@/libraries/services/database';
+} from '@/libraries/vendor/joomla/database';
 
 export const clearInstallationData = async () => {
     try {

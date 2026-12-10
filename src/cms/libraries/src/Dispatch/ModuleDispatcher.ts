@@ -1,12 +1,14 @@
-import TranslationStore from '@/libraries/src/Language/TranslationStore';
+import { useLanguage } from '@/libraries/src/Language';
 import type { ModModuleType } from '@/libraries/src/Module';
 import { useLayoutEffect } from 'react';
 
 export const useModuleDispatcher = (module: ModModuleType) => {
+    const { load } = useLanguage();
+
     useLayoutEffect(() => {
         if (!module) return;
 
-        TranslationStore.load([module.module, `${module.module}.sys`]);
+        load([module.module, `${module.module}.sys`]);
     }, [module]);
 
     const getLayoutData = () => {

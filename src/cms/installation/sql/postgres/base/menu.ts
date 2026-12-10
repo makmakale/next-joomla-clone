@@ -1,9 +1,8 @@
 'use server';
 
+import type { NewMenu } from '@/libraries/vendor/joomla/database';
+import { db, extensionsTable, menuTable } from '@/libraries/vendor/joomla/database';
 import { eq, sql } from 'drizzle-orm';
-
-import type { NewMenu } from '@/libraries/services/database';
-import { db, extensionsTable, menuTable } from '@/libraries/services/database';
 
 import { resetSerial } from '../../resetSerial';
 

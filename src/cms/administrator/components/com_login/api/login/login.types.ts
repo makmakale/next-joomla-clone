@@ -1,4 +1,4 @@
-import type { loadAsync } from '@/cms/administrator/components/com_login/api';
+import type { loadAsync } from 'joomla/cms/administrator/components/com_login/api';
 
 export type LoginAttributes = {
     group: string;

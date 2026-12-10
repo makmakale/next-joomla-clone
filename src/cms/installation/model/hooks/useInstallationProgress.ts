@@ -1,13 +1,12 @@
 'use client';
 
+import type { InstallationStep, SetupSchema } from '@/installation';
+import { getInstallSteps } from '@/installation';
+
+import type { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import { useRouter } from 'next/navigation';
 
 import { useCallback, useState } from 'react';
-
-import type { InstallationStep, SetupSchema } from '@/cms/installation';
-import { getInstallSteps } from '@/cms/installation';
-
-import type { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 
 const INSTALL_STEPS: InstallationStep[] = getInstallSteps();
 

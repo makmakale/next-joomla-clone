@@ -1,18 +1,16 @@
-import type { Metadata } from 'next';
-
 import {
-    InstallTemplate,
-    InstallationProvider,
-    type UpdateLanguageType,
     getInstalledLangsAdministrator,
     getInstalledLangsFrontend,
     getItems,
     getLanguageOptions,
-} from '@/cms/installation';
+    InstallationProvider,
+    InstallTemplate,
+    type UpdateLanguageType,
+} from 'joomla/cms/installation';
 
 import { getTranslations } from '@/libraries/src/Language';
-
-import JConfig from '@/configuration';
+import JConfig from 'joomla/configuration';
+import type { Metadata } from 'next';
 
 export const generateMetadata = async (): Promise<Metadata> => {
     const t = await getTranslations();

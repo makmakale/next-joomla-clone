@@ -1,6 +1,5 @@
-import type { Update } from '@/libraries/services/database';
-
 import type JConfig from '@/configuration';
+import type { Update } from '@/libraries/vendor/joomla/database';
 
 export enum InstallationView {
     Check = 'check',

@@ -1,6 +1,6 @@
 'use client';
 
-import type { ModuleByName } from '@/cms/administrator/components/com_login/api';
+import type { ModuleByName } from 'joomla/cms/administrator/components/com_login/api';
 
 import { useApplication } from '@/libraries/src/Application';
 import AdministratorModulesStore from '@/libraries/src/Module/store/AdministratorModulesStore';

@@ -1,14 +1,13 @@
 'use client';
 
-import Link from 'next/link';
-
-import { cn } from 'cn';
-
-import { RemoveSteps, useInstallationContext } from '@/cms/installation';
+import { RemoveSteps, useInstallationContext } from '@/installation';
 
 import JText from '@/libraries/shared/components/Text';
 import { Button } from '@/libraries/shared/shadcn/ui/button';
 import { Card, CardContent } from '@/libraries/shared/shadcn/ui/card';
+
+import { cn } from 'cn';
+import Link from 'next/link';
 
 const Recommended = () => {
     const {

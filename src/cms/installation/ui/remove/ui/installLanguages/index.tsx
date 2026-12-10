@@ -1,10 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-
-import { cn } from 'cn';
-
-import { RemoveSteps, useInstallationContext } from '@/cms/installation';
+import { RemoveSteps, useInstallationContext } from '@/installation';
 
 import JIcon from '@/libraries/shared/components/Icon';
 import JText from '@/libraries/shared/components/Text';
@@ -24,6 +20,9 @@ import {
 } from '@/libraries/shared/shadcn/ui/table';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/libraries/shared/shadcn/ui/tooltip';
 import Version from '@/libraries/src/Version';
+
+import { cn } from 'cn';
+import { useMemo, useState } from 'react';
 
 import { NoInternet } from './noInternet';
 

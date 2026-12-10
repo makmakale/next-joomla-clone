@@ -1,4 +1,4 @@
-import ComLogin from '@/cms/administrator/components/com_login';
+import ComLogin from 'joomla/cms/administrator/components/com_login';
 
 const Page = async (props: PageProps<'/administrator/login'>) => {
     return <ComLogin />;
