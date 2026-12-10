@@ -1,12 +1,11 @@
 'use client';
 
-import type { SetupSchema } from '@/installation';
-import { setupSchema, SetupSteps, setupValidationSteps, useInstallationProgress } from '@/installation';
-
-import { useQueryString } from '@/libraries/shared/hooks/useQueryString';
-import { useLanguage } from '@/libraries/src/Language';
+import { useQueryString } from 'librariesshared/hooks/useQueryString';
+import { useLanguage } from 'librariessrc/Language';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { SetupSchema } from 'joomla/cms/installation';
+import { setupSchema, SetupSteps, setupValidationSteps, useInstallationProgress } from 'joomla/cms/installation';
 import { useSearchParams } from 'next/navigation';
 
 import { useForm } from 'react-hook-form';
@@ -42,11 +41,15 @@ export const useSetupModel = () => {
         }
     };
 
-    const { startInstallation, progressBar, installResults } = useInstallationProgress();
+    const { startInstallation, progressBar } = useInstallationProgress();
 
     const onSubmit = async (data: SetupSchema) => {
-        pushQueryString('step', SetupSteps.Install);
-        await startInstallation(data);
+        const parsed = setupSchema.safeParse(data);
+
+        if (parsed.success) {
+            pushQueryString('step', SetupSteps.Install);
+            await startInstallation(data);
+        }
     };
 
     return {
@@ -55,6 +58,5 @@ export const useSetupModel = () => {
         onSubmit,
         goToStep,
         progressBar,
-        installResults,
     };
 };

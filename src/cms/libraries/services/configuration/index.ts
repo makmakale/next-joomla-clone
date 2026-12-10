@@ -1,6 +1,6 @@
 'use server';
 
-import { cmsConfigTable, db, dbErrorHandler, usersTable } from '@/libraries/vendor/joomla/database';
+import { cmsConfigTable, db, dbErrorHandler, usersTable } from 'librariesvendor/joomla/database';
 import { eq } from 'drizzle-orm';
 
 import isEmpty from 'lodash/isEmpty';

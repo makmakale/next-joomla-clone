@@ -1,6 +1,6 @@
 'use client';
 
-import type { ModulesByClient } from '@/libraries/src/Module/src/actions/serverActions';
+import type { ModulesByClient } from 'librariessrc/Module/src/actions/serverActions';
 
 let modules: ModulesByClient = [];
 let listeners: (() => void)[] = [];

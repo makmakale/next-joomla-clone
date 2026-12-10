@@ -1,8 +1,10 @@
-import { isInstalled } from '@/libraries/services/configuration';
-import { Application } from '@/libraries/src/Application';
-import { FlashMessageProvider, getFlashMessages } from '@/libraries/src/FlashMessage';
-import { getLanguageMetadata, getLocale, LanguageProvider, loadDefaultMessages } from '@/libraries/src/Language';
-import { ThemeProvider } from '@/libraries/vendor/wrappers';
+import { isInstalled } from 'librariesservices/configuration';
+import { Application } from 'librariessrc/Application';
+import { FlashMessageProvider, getFlashMessages } from 'librariessrc/FlashMessage';
+import { getLanguageMetadata, LanguageProvider } from 'librariessrc/Language';
+import { ThemeProvider } from 'librariesvendor/wrappers';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale, getMessages } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 
 export default async function Layout({ children }: LayoutProps<'/installation'>) {
@@ -11,18 +13,21 @@ export default async function Layout({ children }: LayoutProps<'/installation'>)
     }
 
     // Language
-    const locale = await getLocale('installation');
+    const locale = await getLocale();
     const metadata = await getLanguageMetadata('installation', locale);
-    const translations = await loadDefaultMessages();
+
+    const messages = await getMessages();
 
     return (
-        <Application clientId={2} name="installation">
-            <ThemeProvider defaultTheme="light">
-                <LanguageProvider language={locale} metadata={metadata} initialTranslations={translations}>
-                    <FlashMessageProvider initialMessages={await getFlashMessages()} />
-                    {children}
-                </LanguageProvider>
-            </ThemeProvider>
-        </Application>
+        <NextIntlClientProvider messages={messages}>
+            <Application clientId={2} name="installation">
+                <ThemeProvider defaultTheme="light">
+                    <LanguageProvider language={locale} metadata={metadata}>
+                        <FlashMessageProvider initialMessages={await getFlashMessages()} />
+                        {children}
+                    </LanguageProvider>
+                </ThemeProvider>
+            </Application>
+        </NextIntlClientProvider>
     );
 }

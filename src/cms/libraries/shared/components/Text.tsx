@@ -1,17 +1,22 @@
 'use client';
 
-import { useLanguage } from '@/libraries/src/Language';
+import { useTranslations } from 'next-intl';
 
 interface JTextProps {
-    text: string;
-    params?: Record<string, unknown>;
-    fallback?: string;
+    text: Parameters<ReturnType<typeof useTranslations>>[0];
+    params?: Parameters<ReturnType<typeof useTranslations>>[1];
+    formats?: Parameters<ReturnType<typeof useTranslations>>[2];
+    asHtml?: boolean;
 }
 
-const JText = ({ text, params, fallback }: JTextProps) => {
-    const { Text } = useLanguage();
+const JText = ({ text, params, formats, asHtml }: JTextProps) => {
+    const Text = useTranslations();
 
-    return Text(text, params, fallback);
+    if (asHtml) {
+        return <div dangerouslySetInnerHTML={{ __html: Text.raw(text) }} />;
+    }
+
+    return Text(text, params, formats);
 };
 
 export default JText;

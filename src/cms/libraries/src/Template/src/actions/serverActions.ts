@@ -1,4 +1,6 @@
-import { db, extensionsTable, templateStyles } from '@/libraries/vendor/joomla/database';
+'use server';
+
+import { db, extensionsTable, templateStyles } from 'librariesvendor/joomla/database';
 import * as orm from 'drizzle-orm';
 
 import type { Template } from '../types';

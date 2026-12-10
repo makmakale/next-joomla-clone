@@ -1,6 +1,6 @@
 'use server';
 
-import { db, userGroupsTable } from '@/libraries/vendor/joomla/database';
+import { db, userGroupsTable } from 'librariesvendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

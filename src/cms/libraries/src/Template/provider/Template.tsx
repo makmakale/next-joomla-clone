@@ -1,7 +1,7 @@
 'use client';
 
-import { useApplication } from '@/libraries/src/Application';
-import type { Template } from '@/libraries/src/Template/src/types';
+import { useApplication } from 'librariessrc/Application';
+import type { Template } from 'librariessrc/Template/src/types';
 import type { PropsWithChildren } from 'react';
 import { createContext, use } from 'react';
 

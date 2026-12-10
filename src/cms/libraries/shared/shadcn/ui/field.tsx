@@ -1,7 +1,7 @@
 'use client';
 
-import { Label } from '@/libraries/shared/shadcn/ui/label';
-import { Separator } from '@/libraries/shared/shadcn/ui/separator';
+import { Label } from 'librariesshared/shadcn/ui/label';
+import { Separator } from 'librariesshared/shadcn/ui/separator';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 import { useMemo } from 'react';

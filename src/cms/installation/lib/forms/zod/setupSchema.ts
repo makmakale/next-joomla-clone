@@ -1,4 +1,4 @@
-import { SetupSteps } from '@/installation';
+import { SetupSteps } from 'joomla/cms/installation';
 import { z } from 'zod';
 
 export const setupSchema = z.object({

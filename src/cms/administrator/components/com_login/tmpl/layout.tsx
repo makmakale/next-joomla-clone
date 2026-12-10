@@ -1,6 +1,6 @@
 'use client';
 
-import { RenderModule } from '@/libraries/src/Module';
+import { RenderModule } from 'librariessrc/Module';
 import { useComLogin } from '../services/provider';
 
 export default function ComLoginLayout() {

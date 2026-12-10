@@ -20,7 +20,7 @@
         ],
         "paths": {
             "joomla/*": ["./src/*"],
-            "@/libraries/*": ["./src/cms/libraries/*"]
+            "libraries*": ["./src/cms/libraries/*"]
         }
     },
     "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", "**/*.mts"],

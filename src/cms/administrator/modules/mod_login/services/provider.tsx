@@ -1,4 +1,4 @@
-import type { ModModuleType } from '@/libraries/src/Module';
+import type { ModModuleType } from 'librariessrc/Module';
 import type { PropsWithChildren } from 'react';
 import { createContext, useContext } from 'react';
 import { useDispatcher } from '../src/Dispatcher/Dispatcher';

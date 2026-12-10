@@ -1,4 +1,4 @@
-import type { Translations } from '@/libraries/src/Language';
+import type { Translations } from 'librariessrc/Language';
 import get from 'lodash/get';
 
 function interpolate(template: string, params?: Record<string, unknown>): string {

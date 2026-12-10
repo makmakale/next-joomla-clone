@@ -8,7 +8,7 @@ import {
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '@/libraries/shared/shadcn/ui/select';
+} from 'librariesshared/shadcn/ui/select';
 
 type SelectProps = {
     id?: string;

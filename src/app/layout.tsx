@@ -1,9 +1,9 @@
-import { TooltipProvider } from '@/libraries/shared/shadcn/ui/tooltip';
-import { cn } from '@/libraries/shared/shadcn/utils';
-import { linkedIcons } from '@/libraries/vendor/icons';
-import { TanstackQuery } from '@/libraries/vendor/wrappers';
+import { TooltipProvider } from 'librariesshared/shadcn/ui/tooltip';
+import { cn } from 'librariesshared/shadcn/utils';
+import { linkedIcons } from 'librariesvendor/icons';
+import { TanstackQuery } from 'librariesvendor/wrappers';
 
-import '@/libraries/shared/shadcn/globals.css';
+import 'librariesshared/shadcn/globals.css';
 
 import type { Metadata } from 'next';
 import { Roboto } from 'next/font/google';

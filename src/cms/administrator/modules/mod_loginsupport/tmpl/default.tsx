@@ -1,14 +1,14 @@
 'use client';
 
-import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { Card, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
-import HTMLHelper from '@/libraries/src/HTML/HTMLHelper';
-import { useLanguage } from '@/libraries/src/Language';
+import { Button } from 'librariesshared/shadcn/ui/button';
+import { Card, CardHeader, CardTitle } from 'librariesshared/shadcn/ui/card';
+import HTMLHelper from 'librariessrc/HTML/HTMLHelper';
+import { useJoomlaTranslations } from 'librariessrc/Language';
 import { useModLoginSupport } from '../services/provider';
 
 export default () => {
     const { params } = useModLoginSupport();
-    const { Text } = useLanguage();
+    const Text = useJoomlaTranslations('mod_loginsupport');
 
     return (
         <Card>

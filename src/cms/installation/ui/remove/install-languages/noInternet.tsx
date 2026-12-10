@@ -1,10 +1,9 @@
 'use client';
 
-import { RemoveSteps, useInstallationContext } from '@/installation';
-
-import JIcon from '@/libraries/shared/components/Icon';
-import JText from '@/libraries/shared/components/Text';
-import { Button } from '@/libraries/shared/shadcn/ui/button';
+import JIcon from 'librariesshared/components/Icon';
+import JText from 'librariesshared/components/Text';
+import { Button } from 'librariesshared/shadcn/ui/button';
+import { RemoveSteps, useInstallationContext } from 'joomla/cms/installation';
 
 export const NoInternet = () => {
     const {

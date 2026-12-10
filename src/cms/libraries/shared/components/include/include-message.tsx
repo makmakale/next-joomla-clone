@@ -1,8 +1,8 @@
 'use client';
 
-import { Alert, AlertAction, AlertTitle } from '@/libraries/shared/shadcn/ui/alert';
-import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { FlashMessageStore } from '@/libraries/src/FlashMessage';
+import { Alert, AlertAction, AlertTitle } from 'librariesshared/shadcn/ui/alert';
+import { Button } from 'librariesshared/shadcn/ui/button';
+import { FlashMessageStore } from 'librariessrc/FlashMessage';
 
 import { AlertTriangleIcon, InfoIcon } from 'lucide-react';
 import { useSyncExternalStore } from 'react';

@@ -1,8 +1,8 @@
 'use server';
 
-import { adminAppLoginAsync } from '@/libraries/src/Application/AdministratorApplication';
-import { enqueueMessage } from '@/libraries/src/FlashMessage';
-import { db, extensionsTable, modulesTable } from '@/libraries/vendor/joomla/database';
+import { adminAppLoginAsync } from 'librariessrc/Application/AdministratorApplication';
+import { enqueueMessage } from 'librariessrc/FlashMessage';
+import { db, extensionsTable, modulesTable } from 'librariesvendor/joomla/database';
 import * as orm from 'drizzle-orm';
 import { type ComLoginData, type ComLoginFormState, ComLoginSchema } from 'joomla/cms/administrator/components/com_login/api';
 import { redirect } from 'next/navigation';

@@ -1,5 +1,5 @@
-import JInclude from '@/libraries/shared/components/include';
-import { Card, CardContent, CardHeader } from '@/libraries/shared/shadcn/ui/card';
+import JInclude from 'librariesshared/components/include';
+import { Card, CardContent, CardHeader } from 'librariesshared/shadcn/ui/card';
 import {
     Sidebar,
     SidebarContent,
@@ -9,9 +9,9 @@ import {
     SidebarInset,
     SidebarProvider,
     useSidebar,
-} from '@/libraries/shared/shadcn/ui/sidebar';
-import { useApplication } from '@/libraries/src/Application';
-import { useLanguage } from '@/libraries/src/Language';
+} from 'librariesshared/shadcn/ui/sidebar';
+import { useApplication } from 'librariessrc/Application';
+import { useJoomlaTranslations } from 'librariessrc/Language';
 
 import { cn } from 'cn';
 import Image from 'next/image';
@@ -23,7 +23,7 @@ import loginLogo from './images/logos/login.svg';
 
 const AtumLogin = ({ children }: PropsWithChildren) => {
     const { config } = useApplication();
-    const { Text } = useLanguage();
+    const Text = useJoomlaTranslations('tpl_atum');
     const { open } = useSidebar();
 
     if (!config) return null;

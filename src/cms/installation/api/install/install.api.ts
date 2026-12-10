@@ -1,25 +1,25 @@
-import type { InstallationStep, SetupSchema } from '@/installation';
-import { clearInstallationData } from '@/installation/sql/clear';
-import { setGlobalConfig } from '@/installation/sql/config';
-import { seedAssets } from '@/installation/sql/postgres/base/assets';
-import { seedExtensions } from '@/installation/sql/postgres/base/extensions';
-import { seedLanguages } from '@/installation/sql/postgres/base/languages';
-import { seedMenu } from '@/installation/sql/postgres/base/menu';
-import { seedMenuTypes } from '@/installation/sql/postgres/base/menuTypes';
-import { seedModules } from '@/installation/sql/postgres/base/modules';
-import { seedModulesMenu } from '@/installation/sql/postgres/base/modulesMenu';
-import { seedTags } from '@/installation/sql/postgres/base/tags';
-import { seedTemplateStyles } from '@/installation/sql/postgres/base/templateStyles';
-import { seedTufMetadata } from '@/installation/sql/postgres/base/tufMetadata';
-import { loadUpdates } from '@/installation/sql/postgres/base/updates';
-import { seedUpdateSites } from '@/installation/sql/postgres/base/updateSites';
-import { seedUpdateSitesExtensions } from '@/installation/sql/postgres/base/updateSitesExtensions';
-import { seedUserGroups } from '@/installation/sql/postgres/base/userGroups';
-import { seedViewLevels } from '@/installation/sql/postgres/base/viewLevels';
-import { seedWorkflows } from '@/installation/sql/postgres/base/workflows';
-import { seedWorkflowStages } from '@/installation/sql/postgres/base/workflowStages';
-import { seedWorkflowTransitions } from '@/installation/sql/postgres/base/workflowTransitions';
-import { setSuperAdminUser } from '@/installation/sql/users';
+import type { InstallationStep, SetupSchema } from 'joomla/cms/installation';
+import { clearInstallationData } from 'joomla/cms/installation/sql/clear';
+import { setGlobalConfig } from 'joomla/cms/installation/sql/config';
+import { seedAssets } from 'joomla/cms/installation/sql/postgres/base/assets';
+import { seedExtensions } from 'joomla/cms/installation/sql/postgres/base/extensions';
+import { seedLanguages } from 'joomla/cms/installation/sql/postgres/base/languages';
+import { seedMenu } from 'joomla/cms/installation/sql/postgres/base/menu';
+import { seedMenuTypes } from 'joomla/cms/installation/sql/postgres/base/menuTypes';
+import { seedModules } from 'joomla/cms/installation/sql/postgres/base/modules';
+import { seedModulesMenu } from 'joomla/cms/installation/sql/postgres/base/modulesMenu';
+import { seedTags } from 'joomla/cms/installation/sql/postgres/base/tags';
+import { seedTemplateStyles } from 'joomla/cms/installation/sql/postgres/base/templateStyles';
+import { seedTufMetadata } from 'joomla/cms/installation/sql/postgres/base/tufMetadata';
+import { loadUpdates } from 'joomla/cms/installation/sql/postgres/base/updates';
+import { seedUpdateSites } from 'joomla/cms/installation/sql/postgres/base/updateSites';
+import { seedUpdateSitesExtensions } from 'joomla/cms/installation/sql/postgres/base/updateSitesExtensions';
+import { seedUserGroups } from 'joomla/cms/installation/sql/postgres/base/userGroups';
+import { seedViewLevels } from 'joomla/cms/installation/sql/postgres/base/viewLevels';
+import { seedWorkflows } from 'joomla/cms/installation/sql/postgres/base/workflows';
+import { seedWorkflowStages } from 'joomla/cms/installation/sql/postgres/base/workflowStages';
+import { seedWorkflowTransitions } from 'joomla/cms/installation/sql/postgres/base/workflowTransitions';
+import { setSuperAdminUser } from 'joomla/cms/installation/sql/users';
 
 export const getInstallSteps = (data?: SetupSchema): InstallationStep[] => [
     ...(process.env.NODE_ENV !== 'production'

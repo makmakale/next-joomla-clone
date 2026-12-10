@@ -1,11 +1,4 @@
-import type JConfig from '@/configuration';
-import type { Update } from '@/libraries/vendor/joomla/database';
-
-export enum InstallationView {
-    Check = 'check',
-    Setup = 'setup',
-    Remove = 'remove',
-}
+import type { Update } from 'librariesvendor/joomla/database';
 
 export enum SetupSteps {
     Step1 = 'installStep1',
@@ -28,14 +21,15 @@ export type InstallLanguageMetadata = {
     published: boolean;
 };
 
-export type InstallationApplicationProps = {
-    languageOptions: { value: string; label: string }[];
+export type InstallLanguagesProps = {
+    additionalLanguages: UpdateLanguageType[];
+};
+
+export type DefaultLanguagesProps = {
     installedLanguages: {
         frontend: InstallLanguageMetadata[];
         administrator: InstallLanguageMetadata[];
     };
-    additionalLanguages: UpdateLanguageType[];
-    config: typeof JConfig;
 };
 
 export type UpdateLanguageType = {
@@ -50,5 +44,3 @@ export type InstallationStep = {
         message?: string;
     }>;
 };
-
-export type InstallationViewProps = { view: string };

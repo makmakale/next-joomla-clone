@@ -1,9 +1,9 @@
-import { Field, FieldContent, FieldError, FieldLabel } from '@/libraries/shared/shadcn/ui/field';
-import type { Select } from '@/libraries/shared/shadcn/ui/select';
-import { useJFormContext } from '@/libraries/src/Form/Form';
-import type { SelectFieldProps } from '@/libraries/src/Form/FormField.types';
-import HTMLHelper from '@/libraries/src/HTML/HTMLHelper';
-import { useLanguage } from '@/libraries/src/Language';
+import { Field, FieldContent, FieldError, FieldLabel } from 'librariesshared/shadcn/ui/field';
+import type { Select } from 'librariesshared/shadcn/ui/select';
+import { useJFormContext } from 'librariessrc/Form/Form';
+import type { SelectFieldProps } from 'librariessrc/Form/FormField.types';
+import HTMLHelper from 'librariessrc/HTML/HTMLHelper';
+import { useTranslations } from 'next-intl';
 import type { ComponentProps } from 'react';
 
 import { Controller, useFormContext } from 'react-hook-form';
@@ -12,7 +12,7 @@ const SelectField = (props: SelectFieldProps) => {
     const { name, label, items, className, labelClassName, onChange } = props;
 
     const { control } = useFormContext();
-    const { Text } = useLanguage();
+    const Text = useTranslations();
 
     const { getFieldError } = useJFormContext();
     const errorMsg = getFieldError(name);

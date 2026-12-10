@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/libraries/shared/shadcn/ui/button';
+import { Button } from 'librariesshared/shadcn/ui/button';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { cn } from 'cn';
 import { XIcon } from 'lucide-react';

@@ -1,6 +1,6 @@
 'use server';
 
-import { db, updateSitesTable } from '@/libraries/vendor/joomla/database';
+import { db, updateSitesTable } from 'librariesvendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

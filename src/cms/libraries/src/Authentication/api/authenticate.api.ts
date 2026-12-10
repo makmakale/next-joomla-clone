@@ -1,12 +1,12 @@
 'use server';
 
-import type { AuthenticateResponse, CredentialOptions, Credentials } from '@/libraries/src/Authentication';
-import { AUTH_STATUS } from '@/libraries/src/Authentication/constants/statuses';
-import { getTranslations } from '@/libraries/src/Language';
-import { createSessionRecord } from '@/libraries/src/Session/MetadataManager';
-import * as UserHelper from '@/libraries/src/User/UserHelper';
-import { db, type User, usersTable } from '@/libraries/vendor/joomla/database';
 import { eq } from 'drizzle-orm';
+import type { AuthenticateResponse, CredentialOptions, Credentials } from 'librariessrc/Authentication';
+import { AUTH_STATUS } from 'librariessrc/Authentication/constants/statuses';
+import { createSessionRecord } from 'librariessrc/Session/MetadataManager';
+import * as UserHelper from 'librariessrc/User/UserHelper';
+import { db, type User, usersTable } from 'librariesvendor/joomla/database';
+import { getTranslations } from 'next-intl/server';
 
 export async function authenticate(credentials: Credentials, options?: CredentialOptions): Promise<AuthenticateResponse> {
     const t = await getTranslations();

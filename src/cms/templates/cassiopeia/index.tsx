@@ -1,10 +1,10 @@
 'use client';
 
-import { Card, CardContent } from '@/libraries/shared/shadcn/ui/card';
-import { useLanguage } from '@/libraries/src/Language';
+import { Card, CardContent } from 'librariesshared/shadcn/ui/card';
+import { useJoomlaTranslations } from 'librariessrc/Language';
 
 const Cassiopeia = () => {
-    const { Text } = useLanguage();
+    const Text = useJoomlaTranslations('tpl_cassiopeia');
 
     return (
         <div className="flex min-h-screen w-full flex-col items-center justify-center bg-gradient-to-r from-indigo-400 to-cyan-400 p-6">

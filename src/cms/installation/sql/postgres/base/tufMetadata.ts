@@ -1,6 +1,6 @@
 'use server';
 
-import { db, tufMetadataTable } from '@/libraries/vendor/joomla/database';
+import { db, tufMetadataTable } from 'librariesvendor/joomla/database';
 
 const ROOT = {
     signed: {

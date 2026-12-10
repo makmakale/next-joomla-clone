@@ -1,7 +1,7 @@
 'use server';
 
-import type { NewAsset } from '@/libraries/vendor/joomla/database';
-import { assetsTable, db } from '@/libraries/vendor/joomla/database';
+import type { NewAsset } from 'librariesvendor/joomla/database';
+import { assetsTable, db } from 'librariesvendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

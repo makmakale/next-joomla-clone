@@ -1,4 +1,4 @@
-import { db } from '@/libraries/vendor/joomla/database';
+import { db } from 'librariesvendor/joomla/database';
 import { sql } from 'drizzle-orm';
 
 export const resetSerial = async (table: string, column: string) => {

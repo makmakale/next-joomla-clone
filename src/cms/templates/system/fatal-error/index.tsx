@@ -2,14 +2,7 @@
 
 import { useLayoutEffect, useMemo, useState } from 'react';
 
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/libraries/shared/shadcn/ui/select';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from 'librariesshared/shadcn/ui/select';
 
 import './styles.css';
 

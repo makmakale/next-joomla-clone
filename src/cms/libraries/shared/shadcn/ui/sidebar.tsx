@@ -1,12 +1,12 @@
 'use client';
 
-import { useIsMobile } from '@/libraries/shared/shadcn/hooks/use-mobile';
-import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { Input } from '@/libraries/shared/shadcn/ui/input';
-import { Separator } from '@/libraries/shared/shadcn/ui/separator';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/libraries/shared/shadcn/ui/sheet';
-import { Skeleton } from '@/libraries/shared/shadcn/ui/skeleton';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/libraries/shared/shadcn/ui/tooltip';
+import { useIsMobile } from 'librariesshared/shadcn/hooks/use-mobile';
+import { Button } from 'librariesshared/shadcn/ui/button';
+import { Input } from 'librariesshared/shadcn/ui/input';
+import { Separator } from 'librariesshared/shadcn/ui/separator';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from 'librariesshared/shadcn/ui/sheet';
+import { Skeleton } from 'librariesshared/shadcn/ui/skeleton';
+import { Tooltip, TooltipContent, TooltipTrigger } from 'librariesshared/shadcn/ui/tooltip';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';

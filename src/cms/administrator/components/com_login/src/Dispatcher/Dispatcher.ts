@@ -1,6 +1,6 @@
 'use client';
 
-import { useModuleHelper } from '@/libraries/src/Module';
+import { useModuleHelper } from 'librariessrc/Module';
 import { useLoginHelper } from '../Helper/useLoginHelper';
 
 export const useDispatcher = () => {

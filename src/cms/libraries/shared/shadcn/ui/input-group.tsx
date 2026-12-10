@@ -1,8 +1,8 @@
 'use client';
 
-import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { Input } from '@/libraries/shared/shadcn/ui/input';
-import { Textarea } from '@/libraries/shared/shadcn/ui/textarea';
+import { Button } from 'librariesshared/shadcn/ui/button';
+import { Input } from 'librariesshared/shadcn/ui/input';
+import { Textarea } from 'librariesshared/shadcn/ui/textarea';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 import * as React from 'react';

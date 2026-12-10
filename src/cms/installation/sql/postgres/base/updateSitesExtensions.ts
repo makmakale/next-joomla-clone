@@ -1,6 +1,6 @@
 'use server';
 
-import { db, extensionsTable, updateSitesExtensionsTable } from '@/libraries/vendor/joomla/database';
+import { db, extensionsTable, updateSitesExtensionsTable } from 'librariesvendor/joomla/database';
 import { eq } from 'drizzle-orm';
 
 // Mirrors the stock `INSERT ... SELECT ... FROM extensions WHERE name = X` — our curated

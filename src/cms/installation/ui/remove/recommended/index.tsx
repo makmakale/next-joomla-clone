@@ -1,15 +1,13 @@
 'use client';
 
-import { RemoveSteps, useInstallationContext } from '@/installation';
-
-import JText from '@/libraries/shared/components/Text';
-import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { Card, CardContent } from '@/libraries/shared/shadcn/ui/card';
-
 import { cn } from 'cn';
+import { RemoveSteps, useInstallationContext } from 'joomla/cms/installation';
+import JText from 'librariesshared/components/Text';
+import { Button } from 'librariesshared/shadcn/ui/button';
+import { Card, CardContent } from 'librariesshared/shadcn/ui/card';
 import Link from 'next/link';
 
-const Recommended = () => {
+export const Recommended = () => {
     const {
         removeModel: { currentStep },
     } = useInstallationContext();
@@ -43,5 +41,3 @@ const Recommended = () => {
         </Card>
     );
 };
-
-export default Recommended;

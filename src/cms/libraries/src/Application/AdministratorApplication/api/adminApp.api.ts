@@ -1,6 +1,6 @@
-import type { CredentialOptions, Credentials } from '@/libraries/src/Authentication';
-import { AUTH_STATUS } from '@/libraries/src/Authentication/constants/statuses';
-import { setLocaleAsync } from '@/libraries/src/Language';
+import type { CredentialOptions, Credentials } from 'librariessrc/Authentication';
+import { AUTH_STATUS } from 'librariessrc/Authentication/constants/statuses';
+import { setLocaleAsync } from 'librariessrc/Language';
 import { appLoginAsync, checkUserRequiresReset } from '../../api';
 
 export async function adminAppLoginAsync(credentials: Credentials, options?: CredentialOptions) {

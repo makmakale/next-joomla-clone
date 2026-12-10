@@ -1,6 +1,6 @@
 'use client';
 
-import ModulesStore from '@/libraries/src/Module/ModulesStore';
+import ModulesStore from 'librariessrc/Module/ModulesStore';
 import { useSyncExternalStore } from 'react';
 
 export const useModuleHelper = () => {

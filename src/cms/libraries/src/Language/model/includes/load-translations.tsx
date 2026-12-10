@@ -1,6 +1,6 @@
 'use client';
 
-import { useLanguage } from '@/libraries/src/Language';
+import { useLanguage } from 'librariessrc/Language';
 import { useLayoutEffect } from 'react';
 
 export const LoadTranslations = ({ namespace }: { namespace: string | string[] }) => {

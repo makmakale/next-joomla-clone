@@ -5,10 +5,10 @@ import { useMemo } from 'react';
 
 import type { Controller } from 'react-hook-form';
 
-import PasswordField from '@/libraries/src/Form/Field/PasswordField';
-import SelectField from '@/libraries/src/Form/Field/SelectField';
-import TextField from '@/libraries/src/Form/Field/TextField';
-import { useJFormContext } from '@/libraries/src/Form/Form';
+import PasswordField from 'librariessrc/Form/Field/PasswordField';
+import SelectField from 'librariessrc/Form/Field/SelectField';
+import TextField from 'librariessrc/Form/Field/TextField';
+import { useJFormContext } from 'librariessrc/Form/Form';
 
 type ControllerProps = ComponentProps<typeof Controller>;
 

@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 
-import { useApplication } from '@/libraries/src/Application';
+import { useApplication } from 'librariessrc/Application';
 
 type ThemeProviderProps = ComponentProps<typeof NextThemesProvider>;
 
