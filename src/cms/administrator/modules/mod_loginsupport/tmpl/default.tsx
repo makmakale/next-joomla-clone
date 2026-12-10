@@ -3,12 +3,12 @@
 import { Button } from '@/libraries/shared/shadcn/ui/button';
 import { Card, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
 import HTMLHelper from '@/libraries/src/HTML/HTMLHelper';
-import { useLanguage } from '@/libraries/src/Language';
+import { useJoomlaTranslations } from '@/libraries/src/Language';
 import { useModLoginSupport } from '../services/provider';
 
 export default () => {
     const { params } = useModLoginSupport();
-    const { Text } = useLanguage();
+    const Text = useJoomlaTranslations('mod_loginsupport');
 
     return (
         <Card>

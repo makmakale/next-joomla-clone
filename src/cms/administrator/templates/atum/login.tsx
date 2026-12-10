@@ -11,7 +11,7 @@ import {
     useSidebar,
 } from '@/libraries/shared/shadcn/ui/sidebar';
 import { useApplication } from '@/libraries/src/Application';
-import { useLanguage } from '@/libraries/src/Language';
+import { useJoomlaTranslations } from '@/libraries/src/Language';
 
 import { cn } from 'cn';
 import Image from 'next/image';
@@ -23,7 +23,7 @@ import loginLogo from './images/logos/login.svg';
 
 const AtumLogin = ({ children }: PropsWithChildren) => {
     const { config } = useApplication();
-    const { Text } = useLanguage();
+    const Text = useJoomlaTranslations('tpl_atum');
     const { open } = useSidebar();
 
     if (!config) return null;

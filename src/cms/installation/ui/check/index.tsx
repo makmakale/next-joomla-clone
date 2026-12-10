@@ -1,6 +1,5 @@
+import JConfig from 'joomla/configuration';
 import { redirect } from 'next/navigation';
-
-import JConfig from '@/configuration';
 
 const CheckView = async () => {
     const { dbHost, dbUser, dbPass, dbName } = JConfig;

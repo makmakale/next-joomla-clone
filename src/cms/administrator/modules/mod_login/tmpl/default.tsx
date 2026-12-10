@@ -3,7 +3,7 @@
 import { Button } from '@/libraries/shared/shadcn/ui/button';
 import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@/libraries/shared/shadcn/ui/field';
 import HTMLHelper from '@/libraries/src/HTML/HTMLHelper';
-import { useLanguage } from '@/libraries/src/Language';
+import { useJoomlaTranslations } from '@/libraries/src/Language';
 import { useModLogin } from 'joomla/cms/administrator/modules/mod_login/services/provider';
 import Form from 'next/form';
 import Link from 'next/link';
@@ -11,7 +11,7 @@ import { Activity } from 'react';
 
 export default () => {
     const { langs, state, dispatchAction } = useModLogin();
-    const { Text } = useLanguage();
+    const Text = useJoomlaTranslations('mod_login');
 
     return (
         <>

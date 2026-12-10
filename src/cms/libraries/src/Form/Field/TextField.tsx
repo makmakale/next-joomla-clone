@@ -2,12 +2,12 @@ import { Field, FieldContent, FieldError, FieldLabel } from '@/libraries/shared/
 import { Input } from '@/libraries/shared/shadcn/ui/input';
 import { useJFormContext } from '@/libraries/src/Form/Form';
 import type { TextFieldProps } from '@/libraries/src/Form/FormField.types';
-import { useLanguage } from '@/libraries/src/Language';
+import { useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 
 const TextField = ({ name, label, className, required, ...props }: TextFieldProps) => {
     const { control } = useFormContext();
-    const { Text } = useLanguage();
+    const Text = useTranslations();
 
     const { getFieldError } = useJFormContext();
     const errorMsg = getFieldError(name);

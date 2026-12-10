@@ -1,7 +1,7 @@
 'use client';
 
-import type { InstallationApplicationProps } from '@/installation';
-import { useInstallationContextValue } from '@/installation';
+import type { InstallationApplicationProps } from 'joomla/cms/installation';
+import { useInstallationContextValue } from 'joomla/cms/installation';
 import type { PropsWithChildren } from 'react';
 import { createContext, use } from 'react';
 

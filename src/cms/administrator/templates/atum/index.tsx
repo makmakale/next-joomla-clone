@@ -13,10 +13,11 @@ import {
     useSidebar,
 } from '@/libraries/shared/shadcn/ui/sidebar';
 import { useApplication } from '@/libraries/src/Application';
-import { useLanguage } from '@/libraries/src/Language';
-
+import { useJoomlaTranslations } from '@/libraries/src/Language';
+import { useTemplateContext } from '@/libraries/src/Template';
 import { cn } from 'cn';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { PropsWithChildren } from 'react';
 
 import brandLarge from './images/logos/brand-large.svg';
@@ -24,8 +25,9 @@ import brandSmall from './images/logos/brand-small.svg';
 
 const Atum = ({ children }: PropsWithChildren) => {
     const { config } = useApplication();
-    const { Text } = useLanguage();
     const { open, toggleSidebar } = useSidebar();
+    const { hiddenMenu, cpanel } = useTemplateContext();
+    const Text = useJoomlaTranslations('tpl_atum');
 
     if (!config) return null;
 
@@ -34,12 +36,25 @@ const Atum = ({ children }: PropsWithChildren) => {
             <Sidebar variant="inset" collapsible="icon">
                 <SidebarHeader className="h-16">
                     <div className={cn('flex h-full items-center', { 'justify-center': !open })}>
-                        <Image
-                            src={open ? brandLarge : brandSmall}
-                            alt={Text('TPL_ATUM_BACK_TO_CONTROL_PANEL')}
-                            loading="eager"
-                            decoding="async"
-                        />
+                        {hiddenMenu || cpanel ? (
+                            <Image
+                                src={open ? brandLarge : brandSmall}
+                                alt={Text('TPL_ATUM_BACK_TO_CONTROL_PANEL')}
+                                loading="eager"
+                                decoding="async"
+                                className={`${!open ? 'logo-collapsed' : ''}`}
+                            />
+                        ) : (
+                            <Link href="/administrator">
+                                <Image
+                                    src={open ? brandLarge : brandSmall}
+                                    alt={Text('TPL_ATUM_BACK_TO_CONTROL_PANEL')}
+                                    loading="eager"
+                                    decoding="async"
+                                    className={`${!open ? 'logo-collapsed' : ''}`}
+                                />
+                            </Link>
+                        )}
                     </div>
                 </SidebarHeader>
 

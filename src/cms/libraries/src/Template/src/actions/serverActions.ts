@@ -1,3 +1,5 @@
+'use server';
+
 import { db, extensionsTable, templateStyles } from '@/libraries/vendor/joomla/database';
 import * as orm from 'drizzle-orm';
 

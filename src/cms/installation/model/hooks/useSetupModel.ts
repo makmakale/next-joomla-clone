@@ -1,12 +1,11 @@
 'use client';
 
-import type { SetupSchema } from '@/installation';
-import { setupSchema, SetupSteps, setupValidationSteps, useInstallationProgress } from '@/installation';
-
 import { useQueryString } from '@/libraries/shared/hooks/useQueryString';
 import { useLanguage } from '@/libraries/src/Language';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { SetupSchema } from 'joomla/cms/installation';
+import { setupSchema, SetupSteps, setupValidationSteps, useInstallationProgress } from 'joomla/cms/installation';
 import { useSearchParams } from 'next/navigation';
 
 import { useForm } from 'react-hook-form';

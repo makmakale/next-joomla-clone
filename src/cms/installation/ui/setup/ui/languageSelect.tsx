@@ -1,7 +1,5 @@
 'use client';
 
-import { useInstallationContext } from '@/installation';
-
 import JIcon from '@/libraries/shared/components/Icon';
 import JText from '@/libraries/shared/components/Text';
 import { Button } from '@/libraries/shared/shadcn/ui/button';
@@ -10,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTrigger } from '@/libraries/
 import { FieldGroup, FieldLegend } from '@/libraries/shared/shadcn/ui/field';
 import { useApplication } from '@/libraries/src/Application';
 import FormField from '@/libraries/src/Form/FormField';
+import { useInstallationContext } from 'joomla/cms/installation';
 import { useState } from 'react';
 
 export const LanguageSelect = () => {

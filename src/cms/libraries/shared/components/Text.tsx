@@ -1,6 +1,6 @@
 'use client';
 
-import { useLanguage } from '@/libraries/src/Language';
+import { useTranslations } from 'next-intl';
 
 interface JTextProps {
     text: string;
@@ -9,7 +9,7 @@ interface JTextProps {
 }
 
 const JText = ({ text, params, fallback }: JTextProps) => {
-    const { Text } = useLanguage();
+    const Text = useTranslations();
 
     return Text(text, params, fallback);
 };

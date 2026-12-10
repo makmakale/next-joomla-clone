@@ -12,5 +12,4 @@ export type LocaleMetadata = {
 export interface LanguageProviderProps {
     language: Locale;
     metadata: LocaleMetadata | undefined;
-    initialTranslations: Translations;
 }

@@ -1,7 +1,5 @@
 'use client';
 
-import { InstallationView, type InstallationViewProps, setupFields, SetupSteps, useInstallationContext } from '@/installation';
-
 import JIcon from '@/libraries/shared/components/Icon';
 import JText from '@/libraries/shared/components/Text';
 import { Button } from '@/libraries/shared/shadcn/ui/button';
@@ -11,6 +9,13 @@ import { useApplication } from '@/libraries/src/Application';
 import JForm from '@/libraries/src/Form/Form';
 import FormField from '@/libraries/src/Form/FormField';
 import { cn } from 'cn';
+import {
+    InstallationView,
+    type InstallationViewProps,
+    setupFields,
+    SetupSteps,
+    useInstallationContext,
+} from 'joomla/cms/installation';
 
 import { LanguageSelect } from './languageSelect';
 

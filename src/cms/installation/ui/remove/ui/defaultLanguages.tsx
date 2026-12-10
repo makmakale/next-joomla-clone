@@ -1,7 +1,5 @@
 'use client';
 
-import { useInstallationContext } from '@/installation';
-
 import JText from '@/libraries/shared/components/Text';
 import { Button } from '@/libraries/shared/shadcn/ui/button';
 import { Input } from '@/libraries/shared/shadcn/ui/input';
@@ -17,6 +15,7 @@ import {
 } from '@/libraries/shared/shadcn/ui/table';
 
 import { cn } from 'cn';
+import { useInstallationContext } from 'joomla/cms/installation';
 import { useState } from 'react';
 
 export const DefaultLanguages = () => {

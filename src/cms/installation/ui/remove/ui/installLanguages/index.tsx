@@ -1,7 +1,5 @@
 'use client';
 
-import { RemoveSteps, useInstallationContext } from '@/installation';
-
 import JIcon from '@/libraries/shared/components/Icon';
 import JText from '@/libraries/shared/components/Text';
 import { Badge } from '@/libraries/shared/shadcn/ui/badge';
@@ -22,6 +20,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/libraries/shared/shad
 import Version from '@/libraries/src/Version';
 
 import { cn } from 'cn';
+import { RemoveSteps, useInstallationContext } from 'joomla/cms/installation';
 import { useMemo, useState } from 'react';
 
 import { NoInternet } from './noInternet';

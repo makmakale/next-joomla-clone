@@ -1,8 +1,7 @@
 'use client';
 
-import { install } from '@/installation';
-
 import { useMutation } from '@tanstack/react-query';
+import { install } from 'joomla/cms/installation';
 
 export const useLanguageModel = () => {
     const { isPending, mutate } = useMutation({

@@ -1,6 +1,11 @@
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 import packageJson from './package.json';
+
+const withNextIntl = createNextIntlPlugin({
+    requestConfig: './src/cms/libraries/vendor/joomla/i18n/request.ts',
+});
 
 const nextConfig: NextConfig = {
     /* config options here */
@@ -48,4 +53,4 @@ const nextConfig: NextConfig = {
     },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

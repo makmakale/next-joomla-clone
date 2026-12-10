@@ -1,8 +1,7 @@
 'use client';
 
-import { RemoveSteps } from '@/installation';
-
 import { useQueryString } from '@/libraries/shared/hooks/useQueryString';
+import { RemoveSteps } from 'joomla/cms/installation';
 import { useSearchParams } from 'next/navigation';
 
 export const useRemoveModel = () => {

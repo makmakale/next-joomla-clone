@@ -1,6 +1,6 @@
 'use client';
 
-import { type InstallationApplicationProps, useRemoveModel, useSetupModel } from '@/installation';
+import { type InstallationApplicationProps, useRemoveModel, useSetupModel } from 'joomla/cms/installation';
 
 import { useLanguageModel } from './useLanguageModel';
 

@@ -3,7 +3,7 @@ import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from '@
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/libraries/shared/shadcn/ui/input-group';
 import { useJFormContext } from '@/libraries/src/Form/Form';
 import type { PasswordFieldProps } from '@/libraries/src/Form/FormField.types';
-import { useLanguage } from '@/libraries/src/Language';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Controller, useFormContext } from 'react-hook-form';
@@ -12,7 +12,7 @@ const TextField = ({ name, label, description, className, required, ...props }: 
     const [showPassword, setShowPassword] = useState(false);
 
     const { control } = useFormContext();
-    const { Text } = useLanguage();
+    const Text = useTranslations();
 
     const { getFieldError } = useJFormContext();
     const errorMsg = getFieldError(name);
