@@ -1,6 +1,6 @@
 'use client';
 
-import { useApplication } from '@/libraries/src/Application';
+import { useApplication } from 'libraries/src/Application';
 
 const Default = () => {
     const { search } = useApplication();

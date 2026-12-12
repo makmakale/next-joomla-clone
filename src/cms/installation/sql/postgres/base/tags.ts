@@ -1,6 +1,6 @@
 'use server';
 
-import { db, tagsTable } from '@/libraries/vendor/joomla/database';
+import { db, tagsTable } from 'libraries/vendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

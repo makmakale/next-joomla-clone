@@ -1,16 +1,16 @@
 'use client';
 
-import { useIsMobile } from '@/libraries/shared/shadcn/hooks/use-mobile';
-import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { Input } from '@/libraries/shared/shadcn/ui/input';
-import { Separator } from '@/libraries/shared/shadcn/ui/separator';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/libraries/shared/shadcn/ui/sheet';
-import { Skeleton } from '@/libraries/shared/shadcn/ui/skeleton';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/libraries/shared/shadcn/ui/tooltip';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
+import { useIsMobile } from 'libraries/shared/shadcn/hooks/use-mobile';
+import { Button } from 'libraries/shared/shadcn/ui/button';
+import { Input } from 'libraries/shared/shadcn/ui/input';
+import { Separator } from 'libraries/shared/shadcn/ui/separator';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from 'libraries/shared/shadcn/ui/sheet';
+import { Skeleton } from 'libraries/shared/shadcn/ui/skeleton';
+import { Tooltip, TooltipContent, TooltipTrigger } from 'libraries/shared/shadcn/ui/tooltip';
 import { PanelLeftIcon } from 'lucide-react';
 import * as React from 'react';
 

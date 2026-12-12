@@ -1,6 +1,6 @@
 'use server';
 
-import { db, workflowsTable } from '@/libraries/vendor/joomla/database';
+import { db, workflowsTable } from 'libraries/vendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

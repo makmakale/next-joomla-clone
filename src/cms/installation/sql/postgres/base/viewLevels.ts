@@ -1,6 +1,6 @@
 'use server';
 
-import { db, viewLevelsTable } from '@/libraries/vendor/joomla/database';
+import { db, viewLevelsTable } from 'libraries/vendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

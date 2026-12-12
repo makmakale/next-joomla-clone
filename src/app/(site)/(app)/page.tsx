@@ -1,4 +1,4 @@
-import { getSiteTemplate, TemplateProvider } from '@/libraries/src/Template';
+import { getSiteTemplate, TemplateProvider } from 'libraries/src/Template';
 import type { Metadata, ResolvingMetadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 

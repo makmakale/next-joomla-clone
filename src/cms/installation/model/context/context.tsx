@@ -1,6 +1,5 @@
 'use client';
 
-import type { InstallationApplicationProps } from 'joomla/cms/installation';
 import { useInstallationContextValue } from 'joomla/cms/installation';
 import type { PropsWithChildren } from 'react';
 import { createContext, use } from 'react';
@@ -14,8 +13,8 @@ export const useInstallationContext = () => {
     return context;
 };
 
-export function InstallationProvider({ children, ...props }: PropsWithChildren<InstallationApplicationProps>) {
-    const value = useInstallationContextValue(props);
+export function InstallationProvider({ children }: PropsWithChildren) {
+    const value = useInstallationContextValue();
 
     return <InstallationContext.Provider value={value}>{children}</InstallationContext.Provider>;
 }

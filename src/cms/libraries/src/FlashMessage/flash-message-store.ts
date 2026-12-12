@@ -1,6 +1,6 @@
 'use client';
 
-import { enqueueMessage } from '@/libraries/src/FlashMessage';
+import { enqueueMessage } from 'libraries/src/FlashMessage';
 
 export type FlashMessage = { id: string; type: string; message: string };
 

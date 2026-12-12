@@ -1,16 +1,6 @@
-import {
-    getInstalledLangsAdministrator,
-    getInstalledLangsFrontend,
-    getItems,
-    getLanguageOptions,
-    InstallationProvider,
-    InstallTemplate,
-    type UpdateLanguageType,
-} from 'joomla/cms/installation';
-
-import { getTranslations } from '@/libraries/src/Language';
-import JConfig from 'joomla/configuration';
+import { InstallationProvider, InstallTemplate } from 'joomla/cms/installation';
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 
 export const generateMetadata = async (): Promise<Metadata> => {
     const t = await getTranslations();
@@ -21,27 +11,8 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 export default async function Layout({ children }: LayoutProps<'/installation'>) {
-    // Language options
-    const languageOptions = await getLanguageOptions();
-
-    // Additional Languages
-    const additionalLanguages = await getItems();
-
-    // Installed languages
-    const siteLanguages = await getInstalledLangsFrontend();
-    const adminLanguages = await getInstalledLangsAdministrator();
-    const installedLanguages = {
-        administrator: adminLanguages,
-        frontend: siteLanguages,
-    };
-
     return (
-        <InstallationProvider
-            languageOptions={languageOptions}
-            installedLanguages={installedLanguages}
-            additionalLanguages={additionalLanguages as UpdateLanguageType[]}
-            config={JConfig}
-        >
+        <InstallationProvider>
             <InstallTemplate>{children}</InstallTemplate>
         </InstallationProvider>
     );

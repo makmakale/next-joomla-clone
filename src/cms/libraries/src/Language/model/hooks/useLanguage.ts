@@ -1,7 +1,7 @@
 'use client';
 
-import { useApplication } from '@/libraries/src/Application';
-import { type LanguageProviderProps } from '@/libraries/src/Language';
+import { useApplication } from 'libraries/src/Application';
+import { type LanguageProviderProps } from 'libraries/src/Language';
 import { useCallback, useLayoutEffect } from 'react';
 
 export const useLanguageContextValue = (props: LanguageProviderProps) => {

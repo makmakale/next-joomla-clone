@@ -1,8 +1,8 @@
 'use server';
 
 import JConfig from 'joomla/configuration';
-import type { Session } from '@/libraries/vendor/joomla/database';
 import { jwtVerify, SignJWT } from 'jose';
+import type { Session } from 'libraries/vendor/joomla/database';
 import { cookies } from 'next/headers';
 
 const secretKey = JConfig.sessionSecret;

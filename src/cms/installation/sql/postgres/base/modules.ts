@@ -1,7 +1,7 @@
 'use server';
 
-import type { NewModule } from '@/libraries/vendor/joomla/database';
-import { db, modulesTable } from '@/libraries/vendor/joomla/database';
+import type { NewModule } from 'libraries/vendor/joomla/database';
+import { db, modulesTable } from 'libraries/vendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

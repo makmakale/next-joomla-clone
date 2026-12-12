@@ -1,5 +1,5 @@
-import { getAdminSession } from '@/libraries/src/Session';
-import { getAdminTemplate, TemplateProvider } from '@/libraries/src/Template';
+import { getAdminSession } from 'libraries/src/Session';
+import { getAdminTemplate, TemplateProvider } from 'libraries/src/Template';
 import { redirect } from 'next/navigation';
 
 export default async ({ children }: LayoutProps<'/administrator/login'>) => {

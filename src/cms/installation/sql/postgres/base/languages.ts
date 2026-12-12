@@ -1,6 +1,6 @@
 'use server';
 
-import { db, languagesTable } from '@/libraries/vendor/joomla/database';
+import { db, languagesTable } from 'libraries/vendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

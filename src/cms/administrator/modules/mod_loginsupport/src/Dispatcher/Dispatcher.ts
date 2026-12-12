@@ -1,7 +1,7 @@
 'use client';
 
-import { useModuleDispatcher } from '@/libraries/src/Dispatch/ModuleDispatcher';
-import type { ModModuleType } from '@/libraries/src/Module';
+import { useModuleDispatcher } from 'libraries/src/Dispatch/ModuleDispatcher';
+import type { ModModuleType } from 'libraries/src/Module';
 import get from 'lodash/get';
 import set from 'lodash/set';
 import { useTranslations } from 'next-intl';

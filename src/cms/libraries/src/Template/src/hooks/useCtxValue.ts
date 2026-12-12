@@ -1,7 +1,7 @@
 'use client';
 
-import { useApplication } from '@/libraries/src/Application';
-import type { Template } from '@/libraries/src/Template/src/types';
+import { useApplication } from 'libraries/src/Application';
+import type { Template } from 'libraries/src/Template/src/types';
 
 import get from 'lodash/get';
 import { usePathname } from 'next/navigation';

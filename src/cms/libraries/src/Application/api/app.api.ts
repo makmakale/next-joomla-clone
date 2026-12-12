@@ -1,6 +1,6 @@
 'use server';
 
-import { authenticate, type CredentialOptions, type Credentials } from '@/libraries/src/Authentication';
+import { authenticate, type CredentialOptions, type Credentials } from 'libraries/src/Authentication';
 import { headers } from 'next/headers';
 
 export const getClientId = async () => {

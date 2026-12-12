@@ -1,9 +1,9 @@
 'use client';
 
-import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { Card, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
-import HTMLHelper from '@/libraries/src/HTML/HTMLHelper';
-import { useJoomlaTranslations } from '@/libraries/src/Language';
+import { Button } from 'libraries/shared/shadcn/ui/button';
+import { Card, CardHeader, CardTitle } from 'libraries/shared/shadcn/ui/card';
+import HTMLHelper from 'libraries/src/HTML/HTMLHelper';
+import { useJoomlaTranslations } from 'libraries/src/Language';
 import { useModLoginSupport } from '../services/provider';
 
 export default () => {

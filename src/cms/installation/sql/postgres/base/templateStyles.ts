@@ -1,6 +1,6 @@
 'use server';
 
-import { db, templateStyles } from '@/libraries/vendor/joomla/database';
+import { db, templateStyles } from 'libraries/vendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

@@ -1,4 +1,4 @@
-import { RenderModule, useModuleHelper } from '@/libraries/src/Module';
+import { RenderModule, useModuleHelper } from 'libraries/src/Module';
 
 export interface JIncludeModulesType {
     type: 'modules';

@@ -1,7 +1,12 @@
-import CheckView from 'joomla/cms/installation/ui/check';
+import JConfig from 'joomla/configuration';
+import { redirect } from 'next/navigation';
 
-const Page = async () => {
-    return <CheckView />;
+export default async () => {
+    const { dbHost, dbUser, dbPass, dbName } = JConfig;
+
+    const isValid = [dbHost, dbUser, dbPass, dbName].every(Boolean);
+
+    if (!isValid) return <div>Not valid .env for Database</div>;
+
+    return redirect('/installation/setup');
 };
-
-export default Page;

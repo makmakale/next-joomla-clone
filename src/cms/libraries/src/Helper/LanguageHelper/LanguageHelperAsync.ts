@@ -1,10 +1,10 @@
 'use server';
 
 import * as orm from 'drizzle-orm';
-import type { GetInstalledLanguages, InstalledLanguage, LanguageListFn } from '@/libraries/src/Helper/LanguageHelper';
-import { JPATH_ADMINISTRATOR, JPATH_BASE } from '@/libraries/vendor/constants';
+import type { GetInstalledLanguages, InstalledLanguage, LanguageListFn } from 'libraries/src/Helper/LanguageHelper';
+import { JPATH_ADMINISTRATOR, JPATH_BASE } from 'libraries/vendor/constants';
 
-import { db, extensionsTable } from '@/libraries/vendor/joomla/database';
+import { db, extensionsTable } from 'libraries/vendor/joomla/database';
 
 export const createLanguageList: LanguageListFn = async (
     actualLanguage,
