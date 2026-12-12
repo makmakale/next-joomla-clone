@@ -1,9 +1,9 @@
 'use server';
 
-import { getConfiguration } from '@/libraries/services/configuration';
-import { getClientId } from '@/libraries/src/Application';
-import { encrypt } from '@/libraries/src/Session/src/actions/serverActions';
-import { db, type NewSession, sessionTable, type User } from '@/libraries/vendor/joomla/database';
+import { getConfiguration } from 'libraries/services/configuration';
+import { getClientId } from 'libraries/src/Application';
+import { encrypt } from 'libraries/src/Session/src/actions/serverActions';
+import { db, type NewSession, sessionTable, type User } from 'libraries/vendor/joomla/database';
 import get from 'lodash/get';
 import { cookies } from 'next/headers';
 

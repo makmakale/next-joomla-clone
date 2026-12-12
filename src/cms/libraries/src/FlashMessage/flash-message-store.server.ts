@@ -1,7 +1,7 @@
 'use server';
 
-import type { FlashMessage } from '@/libraries/src/FlashMessage';
-import { FLASH_COOKIES_KEY } from '@/libraries/src/FlashMessage';
+import type { FlashMessage } from 'libraries/src/FlashMessage';
+import { FLASH_COOKIES_KEY } from 'libraries/src/FlashMessage';
 import { cookies } from 'next/headers';
 
 export const getFlashMessages = async (): Promise<FlashMessage[]> => {

@@ -1,6 +1,6 @@
 'use server';
 
-import { db, menuTypesTable } from '@/libraries/vendor/joomla/database';
+import { db, menuTypesTable } from 'libraries/vendor/joomla/database';
 
 import { resetSerial } from '../../resetSerial';
 

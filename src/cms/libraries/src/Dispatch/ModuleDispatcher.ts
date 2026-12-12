@@ -1,4 +1,4 @@
-import type { ModModuleType } from '@/libraries/src/Module';
+import type { ModModuleType } from 'libraries/src/Module';
 
 export const useModuleDispatcher = (module: ModModuleType) => {
     const getLayoutData = () => {

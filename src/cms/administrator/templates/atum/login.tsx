@@ -1,5 +1,6 @@
-import JInclude from '@/libraries/shared/components/include';
-import { Card, CardContent, CardHeader } from '@/libraries/shared/shadcn/ui/card';
+import { cn } from 'cn';
+import JInclude from 'libraries/shared/components/include';
+import { Card, CardContent, CardHeader } from 'libraries/shared/shadcn/ui/card';
 import {
     Sidebar,
     SidebarContent,
@@ -9,11 +10,9 @@ import {
     SidebarInset,
     SidebarProvider,
     useSidebar,
-} from '@/libraries/shared/shadcn/ui/sidebar';
-import { useApplication } from '@/libraries/src/Application';
-import { useJoomlaTranslations } from '@/libraries/src/Language';
-
-import { cn } from 'cn';
+} from 'libraries/shared/shadcn/ui/sidebar';
+import { useApplication } from 'libraries/src/Application';
+import { useJoomlaTranslations } from 'libraries/src/Language';
 import Image from 'next/image';
 import type { PropsWithChildren } from 'react';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { createLanguageList } from '@/libraries/src/Helper/LanguageHelper';
-import { useLanguage } from '@/libraries/src/Language';
+import { createLanguageList } from 'libraries/src/Helper/LanguageHelper';
+import { useLanguage } from 'libraries/src/Language';
 import { useQuery } from '@tanstack/react-query';
 import { type ComLoginFormState, login } from 'joomla/cms/administrator/components/com_login/api';
 import { usePathname, useSearchParams } from 'next/navigation';

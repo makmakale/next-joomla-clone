@@ -1,5 +1,6 @@
-import JIcon from '@/libraries/shared/components/Icon';
-import JInclude from '@/libraries/shared/components/include';
+import { cn } from 'cn';
+import JIcon from 'libraries/shared/components/Icon';
+import JInclude from 'libraries/shared/components/include';
 import {
     Sidebar,
     SidebarContent,
@@ -11,11 +12,10 @@ import {
     SidebarMenuItem,
     SidebarProvider,
     useSidebar,
-} from '@/libraries/shared/shadcn/ui/sidebar';
-import { useApplication } from '@/libraries/src/Application';
-import { useJoomlaTranslations } from '@/libraries/src/Language';
-import { useTemplateContext } from '@/libraries/src/Template';
-import { cn } from 'cn';
+} from 'libraries/shared/shadcn/ui/sidebar';
+import { useApplication } from 'libraries/src/Application';
+import { useJoomlaTranslations } from 'libraries/src/Language';
+import { useTemplateContext } from 'libraries/src/Template';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { PropsWithChildren } from 'react';

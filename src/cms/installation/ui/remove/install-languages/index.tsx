@@ -1,35 +1,23 @@
 'use client';
 
-import JIcon from '@/libraries/shared/components/Icon';
-import JText from '@/libraries/shared/components/Text';
-import { Badge } from '@/libraries/shared/shadcn/ui/badge';
-import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/libraries/shared/shadcn/ui/card';
-import { Checkbox } from '@/libraries/shared/shadcn/ui/checkbox';
-import { Label } from '@/libraries/shared/shadcn/ui/label';
-import {
-    Table,
-    TableBody,
-    TableCaption,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from '@/libraries/shared/shadcn/ui/table';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/libraries/shared/shadcn/ui/tooltip';
-import Version from '@/libraries/src/Version';
-
-import { cn } from 'cn';
-import { RemoveSteps, useInstallationContext } from 'joomla/cms/installation';
+import { install, type InstallLanguagesProps, RemoveSteps, useInstallationContext } from 'joomla/cms/installation';
+import JIcon from 'libraries/shared/components/Icon';
+import JText from 'libraries/shared/components/Text';
+import { Badge } from 'libraries/shared/shadcn/ui/badge';
+import { Button } from 'libraries/shared/shadcn/ui/button';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from 'libraries/shared/shadcn/ui/card';
+import { Checkbox } from 'libraries/shared/shadcn/ui/checkbox';
+import { Label } from 'libraries/shared/shadcn/ui/label';
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from 'libraries/shared/shadcn/ui/table';
+import { Tooltip, TooltipContent, TooltipTrigger } from 'libraries/shared/shadcn/ui/tooltip';
+import Version from 'libraries/src/Version';
 import { useMemo, useState } from 'react';
 
 import { NoInternet } from './noInternet';
 
-export const InstallLanguages = () => {
+export const InstallLanguages = ({ additionalLanguages }: InstallLanguagesProps) => {
     const {
-        additionalLanguages,
-        removeModel: { currentStep, goToStep },
-        languageModel: { installLanguages },
+        removeModel: { goToStep },
     } = useInstallationContext();
 
     const rows = useMemo(
@@ -50,7 +38,7 @@ export const InstallLanguages = () => {
     };
 
     return (
-        <Card className={cn({ hidden: currentStep !== RemoveSteps.Languages })}>
+        <Card>
             <CardHeader>
                 <CardTitle>
                     <JIcon icon="comment-dots" className="me-1" />
@@ -64,7 +52,7 @@ export const InstallLanguages = () => {
                 ) : (
                     <Table className="caption-top">
                         <TableCaption className="text-left">
-                            <JText text="INSTL_LANGUAGES_DESC" />
+                            <JText text="INSTL_LANGUAGES_DESC" asHtml />
                         </TableCaption>
 
                         <TableHeader>
@@ -131,7 +119,7 @@ export const InstallLanguages = () => {
 
             <CardFooter>
                 <div className="grid w-full gap-2">
-                    <Button id="installLanguagesButton" disabled onClick={() => installLanguages(Array.from(selectedRows))}>
+                    <Button id="installLanguagesButton" disabled onClick={() => install(Array.from(selectedRows))}>
                         TODO:
                         <JText text="INSTL_LANGUAGES_SELECTED" />
                     </Button>

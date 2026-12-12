@@ -1,10 +1,10 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { getConfiguration } from '@/libraries/services/configuration';
-import type { ApplicationProps } from '@/libraries/src/Application/types';
-import { useRegistry } from '@/libraries/src/HTML/Registry';
-import { getModuleList } from '@/libraries/src/Module';
+import { getConfiguration } from 'libraries/services/configuration';
+import type { ApplicationProps } from 'libraries/src/Application/types';
+import { useRegistry } from 'libraries/src/HTML/Registry';
+import { getModuleList } from 'libraries/src/Module';
 
 export const useCtxValue = ({ initialQuery, ...props }: ApplicationProps) => {
     const themeStorageKey = `web.theme.${props.name}`;

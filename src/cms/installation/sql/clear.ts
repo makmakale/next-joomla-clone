@@ -21,7 +21,7 @@ import {
     workflowsTable,
     workflowStagesTable,
     workflowTransitionsTable,
-} from '@/libraries/vendor/joomla/database';
+} from 'libraries/vendor/joomla/database';
 
 export const clearInstallationData = async () => {
     try {

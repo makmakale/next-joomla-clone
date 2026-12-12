@@ -1,8 +1,8 @@
-import { Field, FieldContent, FieldError, FieldLabel } from '@/libraries/shared/shadcn/ui/field';
-import type { Select } from '@/libraries/shared/shadcn/ui/select';
-import { useJFormContext } from '@/libraries/src/Form/Form';
-import type { SelectFieldProps } from '@/libraries/src/Form/FormField.types';
-import HTMLHelper from '@/libraries/src/HTML/HTMLHelper';
+import { Field, FieldContent, FieldError, FieldLabel } from 'libraries/shared/shadcn/ui/field';
+import type { Select } from 'libraries/shared/shadcn/ui/select';
+import { useJFormContext } from 'libraries/src/Form/Form';
+import type { SelectFieldProps } from 'libraries/src/Form/FormField.types';
+import HTMLHelper from 'libraries/src/HTML/HTMLHelper';
 import { useTranslations } from 'next-intl';
 import type { ComponentProps } from 'react';
 

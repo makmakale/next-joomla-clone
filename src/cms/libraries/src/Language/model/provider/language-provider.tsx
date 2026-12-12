@@ -1,6 +1,6 @@
 'use client';
 
-import { type LanguageProviderProps, useLanguageContextValue } from '@/libraries/src/Language';
+import { type LanguageProviderProps, useLanguageContextValue } from 'libraries/src/Language';
 import type { PropsWithChildren } from 'react';
 import { createContext, use } from 'react';
 

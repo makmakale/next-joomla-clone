@@ -1,7 +1,7 @@
 'use client';
 
-import { Card, CardContent } from '@/libraries/shared/shadcn/ui/card';
-import { useJoomlaTranslations } from '@/libraries/src/Language';
+import { Card, CardContent } from 'libraries/shared/shadcn/ui/card';
+import { useJoomlaTranslations } from 'libraries/src/Language';
 
 const Cassiopeia = () => {
     const Text = useJoomlaTranslations('tpl_cassiopeia');

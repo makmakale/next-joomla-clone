@@ -1,10 +1,9 @@
 'use client';
 
+import JIcon from 'libraries/shared/components/Icon';
+import type { Input } from 'libraries/shared/shadcn/ui/input';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from 'libraries/shared/shadcn/ui/input-group';
 import { useState } from 'react';
-
-import JIcon from '@/libraries/shared/components/Icon';
-import type { Input } from '@/libraries/shared/shadcn/ui/input';
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/libraries/shared/shadcn/ui/input-group';
 
 const PasswordInput = ({ invalid, ...props }: React.ComponentProps<typeof Input> & { invalid?: boolean }) => {
     const [showPassword, setShowPassword] = useState(false);

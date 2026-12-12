@@ -1,25 +1,15 @@
 'use client';
 
-import JText from '@/libraries/shared/components/Text';
-import { Button } from '@/libraries/shared/shadcn/ui/button';
-import { Input } from '@/libraries/shared/shadcn/ui/input';
-import { Label } from '@/libraries/shared/shadcn/ui/label';
-import {
-    Table,
-    TableBody,
-    TableCaption,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from '@/libraries/shared/shadcn/ui/table';
-
 import { cn } from 'cn';
-import { useInstallationContext } from 'joomla/cms/installation';
+import { type DefaultLanguagesProps } from 'joomla/cms/installation';
+import JText from 'libraries/shared/components/Text';
+import { Button } from 'libraries/shared/shadcn/ui/button';
+import { Input } from 'libraries/shared/shadcn/ui/input';
+import { Label } from 'libraries/shared/shadcn/ui/label';
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from 'libraries/shared/shadcn/ui/table';
 import { useState } from 'react';
 
-export const DefaultLanguages = () => {
-    const { installedLanguages } = useInstallationContext();
+export const DefaultLanguages = ({ installedLanguages }: DefaultLanguagesProps) => {
     const [published, setPublished] = useState({
         administrator: installedLanguages.administrator.find(l => l.published)?.language,
         frontend: installedLanguages.frontend.find(l => l.published)?.language,
@@ -31,7 +21,7 @@ export const DefaultLanguages = () => {
         <div className="flex flex-col gap-4">
             <Table className={cn({ hidden: installedLanguages.administrator.length <= 1 })}>
                 <TableCaption>
-                    <JText text="INSTL_DEFAULTLANGUAGE_DESC" />
+                    <JText text="INSTL_DEFAULTLANGUAGE_DESC" asHtml />
                 </TableCaption>
                 <TableHeader>
                     <TableRow>
@@ -71,7 +61,7 @@ export const DefaultLanguages = () => {
 
             <Table className={cn({ hidden: installedLanguages.frontend.length <= 1 })}>
                 <TableCaption>
-                    <JText text="INSTL_DEFAULTLANGUAGE_DESC_FRONTEND" />
+                    <JText text="INSTL_DEFAULTLANGUAGE_DESC_FRONTEND" asHtml />
                 </TableCaption>
                 <TableHeader>
                     <TableRow>

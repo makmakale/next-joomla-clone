@@ -1,8 +1,8 @@
-import { isInstalled } from '@/libraries/services/configuration';
-import { Application } from '@/libraries/src/Application';
-import { FlashMessageProvider, getFlashMessages } from '@/libraries/src/FlashMessage';
-import { getLanguageMetadata, LanguageProvider } from '@/libraries/src/Language';
-import { ThemeProvider } from '@/libraries/vendor/wrappers';
+import { isInstalled } from 'libraries/services/configuration';
+import { Application } from 'libraries/src/Application';
+import { FlashMessageProvider, getFlashMessages } from 'libraries/src/FlashMessage';
+import { getLanguageMetadata, LanguageProvider } from 'libraries/src/Language';
+import { ThemeProvider } from 'libraries/vendor/wrappers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import { redirect } from 'next/navigation';

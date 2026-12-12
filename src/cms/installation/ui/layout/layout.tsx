@@ -1,10 +1,6 @@
-import Image from 'next/image';
-
-import React, { type PropsWithChildren } from 'react';
-
-import JIcon from '@/libraries/shared/components/Icon';
-import JText from '@/libraries/shared/components/Text';
-import { Button } from '@/libraries/shared/shadcn/ui/button';
+import JIcon from 'libraries/shared/components/Icon';
+import JText from 'libraries/shared/components/Text';
+import { Button } from 'libraries/shared/shadcn/ui/button';
 import {
     Card,
     CardAction,
@@ -13,9 +9,11 @@ import {
     CardFooter,
     CardHeader,
     CardTitle,
-} from '@/libraries/shared/shadcn/ui/card';
-import Version from '@/libraries/src/Version';
+} from 'libraries/shared/shadcn/ui/card';
+import Version from 'libraries/src/Version';
+import Image from 'next/image';
 
+import React, { type PropsWithChildren } from 'react';
 import logo from './images/logo.svg';
 
 export const InstallTemplate = ({ children }: PropsWithChildren) => {

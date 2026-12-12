@@ -1,7 +1,7 @@
-import { Field, FieldContent, FieldError, FieldLabel } from '@/libraries/shared/shadcn/ui/field';
-import { Input } from '@/libraries/shared/shadcn/ui/input';
-import { useJFormContext } from '@/libraries/src/Form/Form';
-import type { TextFieldProps } from '@/libraries/src/Form/FormField.types';
+import { Field, FieldContent, FieldError, FieldLabel } from 'libraries/shared/shadcn/ui/field';
+import { Input } from 'libraries/shared/shadcn/ui/input';
+import { useJFormContext } from 'libraries/src/Form/Form';
+import type { TextFieldProps } from 'libraries/src/Form/FormField.types';
 import { useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 

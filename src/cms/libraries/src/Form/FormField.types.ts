@@ -1,9 +1,8 @@
+import type { Input } from 'libraries/shared/shadcn/ui/input';
+import type { Select } from 'libraries/shared/shadcn/ui/select';
 import type { ComponentProps } from 'react';
 
 import type { Controller } from 'react-hook-form';
-
-import type { Input } from '@/libraries/shared/shadcn/ui/input';
-import type { Select } from '@/libraries/shared/shadcn/ui/select';
 
 type ControllerProps = ComponentProps<typeof Controller>;
 

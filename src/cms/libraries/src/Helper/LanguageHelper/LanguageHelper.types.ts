@@ -1,4 +1,4 @@
-import type { LocaleMetadata } from '@/libraries/src/Language';
+import type { LocaleMetadata } from 'libraries/src/Language';
 
 export type LanguageListFn = (
     actualLanguage: string | null,

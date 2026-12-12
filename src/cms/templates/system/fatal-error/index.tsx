@@ -1,15 +1,7 @@
 'use client';
 
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from 'libraries/shared/shadcn/ui/select';
 import { useLayoutEffect, useMemo, useState } from 'react';
-
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/libraries/shared/shadcn/ui/select';
 
 import './styles.css';
 

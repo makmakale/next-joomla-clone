@@ -1,6 +1,6 @@
 'use server';
 
-import { db, modulesMenuTable } from '@/libraries/vendor/joomla/database';
+import { db, modulesMenuTable } from 'libraries/vendor/joomla/database';
 
 // "menuid: 0" is Joomla's convention for "assigned to all pages" — independent of which menu items actually exist.
 const MODULE_IDS_ON_ALL_PAGES = [

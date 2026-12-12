@@ -1,8 +1,8 @@
-import JIcon from '@/libraries/shared/components/Icon';
-import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from '@/libraries/shared/shadcn/ui/field';
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/libraries/shared/shadcn/ui/input-group';
-import { useJFormContext } from '@/libraries/src/Form/Form';
-import type { PasswordFieldProps } from '@/libraries/src/Form/FormField.types';
+import JIcon from 'libraries/shared/components/Icon';
+import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from 'libraries/shared/shadcn/ui/field';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from 'libraries/shared/shadcn/ui/input-group';
+import { useJFormContext } from 'libraries/src/Form/Form';
+import type { PasswordFieldProps } from 'libraries/src/Form/FormField.types';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 

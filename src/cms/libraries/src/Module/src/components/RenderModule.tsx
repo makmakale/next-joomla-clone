@@ -2,8 +2,8 @@
 
 import type { ModuleByName } from 'joomla/cms/administrator/components/com_login/api';
 
-import { useApplication } from '@/libraries/src/Application';
-import AdministratorModulesStore from '@/libraries/src/Module/store/AdministratorModulesStore';
+import { useApplication } from 'libraries/src/Application';
+import AdministratorModulesStore from 'libraries/src/Module/store/AdministratorModulesStore';
 
 import get from 'lodash/get';
 
