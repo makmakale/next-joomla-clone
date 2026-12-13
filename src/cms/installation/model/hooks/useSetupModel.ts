@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { SetupSchema } from 'joomla/cms/installation';
 import { setupSchema, SetupSteps, setupValidationSteps, useInstallationProgress } from 'joomla/cms/installation';
 import { useQueryString } from 'libraries/shared/hooks/useQueryString';
+import { enqueueMessage } from 'libraries/src/FlashMessage';
 import { useLanguage } from 'libraries/src/Language';
 import { useSearchParams } from 'next/navigation';
 
@@ -45,9 +46,16 @@ export const useSetupModel = () => {
     const onSubmit = async (data: SetupSchema) => {
         const parsed = setupSchema.safeParse(data);
 
-        if (parsed.success) {
-            pushQueryString('step', SetupSteps.Install);
+        if (!parsed.success) {
+            return;
+        }
+
+        pushQueryString('step', SetupSteps.Install);
+
+        try {
             await startInstallation(data);
+        } catch (e) {
+            await enqueueMessage(e instanceof Error ? e.message : String(e), 'error');
         }
     };
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { Field, FieldContent, FieldError, FieldLabel } from 'libraries/shared/shadcn/ui/field';
+import { Field, FieldContent, FieldLabel } from 'libraries/shared/shadcn/ui/field';
 import { Input } from 'libraries/shared/shadcn/ui/input';
 import type { TextFieldProps } from 'libraries/src/Form';
 import { useTranslations } from 'next-intl';
@@ -19,10 +19,7 @@ export const TextField = ({ name, label, className, required, ...props }: TextFi
             }}
             render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                    <FieldContent>
-                        {!!label && <FieldLabel htmlFor={name}>{Text(label)}</FieldLabel>}
-                        {!!fieldState.error && <FieldError>{Text(fieldState.error as unknown as string)}</FieldError>}
-                    </FieldContent>
+                    <FieldContent>{!!label && <FieldLabel htmlFor={name}>{Text(label)}</FieldLabel>}</FieldContent>
                     <Input {...field} id={name} {...props} aria-invalid={fieldState.invalid} className={className} />
                 </Field>
             )}

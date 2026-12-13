@@ -1,4 +1,5 @@
 import JIcon from 'libraries/shared/components/Icon';
+import JInclude from 'libraries/shared/components/include';
 import JText from 'libraries/shared/components/Text';
 import { Button } from 'libraries/shared/shadcn/ui/button';
 import {
@@ -49,7 +50,10 @@ export const InstallTemplate = ({ children }: PropsWithChildren) => {
 
                 <CardContent className="flex-1">
                     <div className="flex w-full flex-1 flex-col items-center justify-center">
-                        <main className="w-full max-w-160 flex-1 space-y-6 py-4">{children}</main>
+                        <main className="flex w-full max-w-160 flex-1 flex-col space-y-6 py-4">
+                            <JInclude type="message" />
+                            {children}
+                        </main>
                     </div>
                 </CardContent>
 

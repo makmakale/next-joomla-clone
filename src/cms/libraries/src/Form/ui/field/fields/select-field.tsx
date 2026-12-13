@@ -1,6 +1,6 @@
 'use client';
 
-import { Field, FieldContent, FieldError, FieldLabel } from 'libraries/shared/shadcn/ui/field';
+import { Field, FieldContent, FieldLabel } from 'libraries/shared/shadcn/ui/field';
 import type { Select } from 'libraries/shared/shadcn/ui/select';
 import type { SelectFieldProps } from 'libraries/src/Form';
 import HTMLHelper from 'libraries/src/HTML/HTMLHelper';
@@ -33,7 +33,6 @@ export const SelectField = (props: SelectFieldProps) => {
                                     {Text(label)}
                                 </FieldLabel>
                             )}
-                            {!!fieldState.error && <FieldError>{Text(fieldState.error as unknown as string)}</FieldError>}
                         </FieldContent>
 
                         <HTMLHelper.Select

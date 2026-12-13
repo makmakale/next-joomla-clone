@@ -9,6 +9,8 @@ import { useCallback, useState } from 'react';
 
 const INSTALL_STEPS: InstallationStep[] = getInstallSteps();
 
+const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
 export const useInstallationProgress = () => {
     const [progress, setProgress] = useState(0);
     const [installResults, setInstallResults] = useState<{ success: boolean; message?: string }[]>([]);
@@ -18,6 +20,9 @@ export const useInstallationProgress = () => {
         const queue = getInstallSteps(data);
 
         for (const action of queue) {
+            if (process.env.NODE_ENV !== 'production') {
+                await delay(500);
+            }
             const result = await action.run();
             setInstallResults(prev => [...prev, { ...result, message: result.message ?? action.label }]);
             setProgress(s => s + 1);

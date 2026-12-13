@@ -1,7 +1,8 @@
 'use client';
 
+import { useCtxValue } from 'libraries/src/Form';
 import type { PropsWithChildren } from 'react';
-import { createContext, use, useCallback } from 'react';
+import { createContext, use } from 'react';
 import { type FieldValues, FormProvider, type UseFormReturn } from 'react-hook-form';
 
 export type JFormProviderProps<TFieldValues extends FieldValues = FieldValues> = {
@@ -9,23 +10,7 @@ export type JFormProviderProps<TFieldValues extends FieldValues = FieldValues> =
     fields: Record<string, unknown>[];
 };
 
-export const useJFormContextValue = <TFieldValues extends FieldValues = FieldValues>({
-    form,
-    fields,
-}: JFormProviderProps<TFieldValues>) => {
-    const getFieldConfig = useCallback(
-        (fieldName: string) => {
-            return fields.find(f => f.name === fieldName);
-        },
-        [fields],
-    );
-
-    return {
-        getFieldConfig,
-    };
-};
-
-const JFormContext = createContext<ReturnType<typeof useJFormContextValue> | null>(null);
+const JFormContext = createContext<ReturnType<typeof useCtxValue> | null>(null);
 
 export const useJForm = () => {
     const context = use(JFormContext);
@@ -38,7 +23,7 @@ export const JFormProvider = <TFieldValues extends FieldValues = FieldValues>({
     children,
     ...props
 }: PropsWithChildren<JFormProviderProps<TFieldValues>>) => {
-    const value = useJFormContextValue(props);
+    const value = useCtxValue(props);
 
     return (
         <FormProvider {...props.form}>

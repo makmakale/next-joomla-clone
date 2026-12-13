@@ -1,7 +1,7 @@
 'use client';
 
 import JIcon from 'libraries/shared/components/Icon';
-import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from 'libraries/shared/shadcn/ui/field';
+import { Field, FieldContent, FieldDescription, FieldLabel } from 'libraries/shared/shadcn/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from 'libraries/shared/shadcn/ui/input-group';
 import type { PasswordFieldProps } from 'libraries/src/Form';
 import { useTranslations } from 'next-intl';
@@ -27,9 +27,6 @@ export const PasswordField = ({ name, label, description, className, required, .
                     <FieldContent>
                         {!!label && <FieldLabel htmlFor={name}>{Text(label)}</FieldLabel>}
                         {!!description && <FieldDescription>{Text(description)}</FieldDescription>}
-                        {fieldState.invalid && !!fieldState.error && (
-                            <FieldError>{Text(fieldState.error as unknown as string)}</FieldError>
-                        )}
                     </FieldContent>
 
                     <InputGroup>
