@@ -1,7 +1,7 @@
 'use client';
 
 import { setupFields, useInstallationContext } from 'joomla/cms/installation';
-import JForm from 'libraries/src/Form/Form';
+import { JForm } from 'libraries/src/Form';
 import type { PropsWithChildren } from 'react';
 
 export const InstallForm = ({ children }: PropsWithChildren) => {

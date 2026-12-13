@@ -1,16 +1,14 @@
+'use client';
+
 import { Field, FieldContent, FieldError, FieldLabel } from 'libraries/shared/shadcn/ui/field';
 import { Input } from 'libraries/shared/shadcn/ui/input';
-import { useJFormContext } from 'libraries/src/Form/Form';
-import type { TextFieldProps } from 'libraries/src/Form/FormField.types';
+import type { TextFieldProps } from 'libraries/src/Form';
 import { useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 
-const TextField = ({ name, label, className, required, ...props }: TextFieldProps) => {
+export const TextField = ({ name, label, className, required, ...props }: TextFieldProps) => {
     const { control } = useFormContext();
     const Text = useTranslations();
-
-    const { getFieldError } = useJFormContext();
-    const errorMsg = getFieldError(name);
 
     return (
         <Controller
@@ -23,7 +21,7 @@ const TextField = ({ name, label, className, required, ...props }: TextFieldProp
                 <Field data-invalid={fieldState.invalid}>
                     <FieldContent>
                         {!!label && <FieldLabel htmlFor={name}>{Text(label)}</FieldLabel>}
-                        {!!errorMsg && <FieldError>{Text(errorMsg)}</FieldError>}
+                        {!!fieldState.error && <FieldError>{Text(fieldState.error as unknown as string)}</FieldError>}
                     </FieldContent>
                     <Input {...field} id={name} {...props} aria-invalid={fieldState.invalid} className={className} />
                 </Field>
@@ -31,5 +29,3 @@ const TextField = ({ name, label, className, required, ...props }: TextFieldProp
         />
     );
 };
-
-export default TextField;

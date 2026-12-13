@@ -6,7 +6,7 @@ import { Button } from 'libraries/shared/shadcn/ui/button';
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from 'libraries/shared/shadcn/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTrigger } from 'libraries/shared/shadcn/ui/dialog';
 import { FieldGroup, FieldLegend } from 'libraries/shared/shadcn/ui/field';
-import FormField from 'libraries/src/Form/FormField';
+import { FormField } from 'libraries/src/Form';
 import { useLanguage } from 'libraries/src/Language';
 import { useState } from 'react';
 

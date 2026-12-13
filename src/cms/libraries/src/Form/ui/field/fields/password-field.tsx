@@ -1,21 +1,19 @@
+'use client';
+
 import JIcon from 'libraries/shared/components/Icon';
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from 'libraries/shared/shadcn/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from 'libraries/shared/shadcn/ui/input-group';
-import { useJFormContext } from 'libraries/src/Form/Form';
-import type { PasswordFieldProps } from 'libraries/src/Form/FormField.types';
+import type { PasswordFieldProps } from 'libraries/src/Form';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Controller, useFormContext } from 'react-hook-form';
 
-const TextField = ({ name, label, description, className, required, ...props }: PasswordFieldProps) => {
+export const PasswordField = ({ name, label, description, className, required, ...props }: PasswordFieldProps) => {
     const [showPassword, setShowPassword] = useState(false);
 
     const { control } = useFormContext();
     const Text = useTranslations();
-
-    const { getFieldError } = useJFormContext();
-    const errorMsg = getFieldError(name);
 
     return (
         <Controller
@@ -29,7 +27,9 @@ const TextField = ({ name, label, description, className, required, ...props }: 
                     <FieldContent>
                         {!!label && <FieldLabel htmlFor={name}>{Text(label)}</FieldLabel>}
                         {!!description && <FieldDescription>{Text(description)}</FieldDescription>}
-                        {fieldState.invalid && !!errorMsg && <FieldError>{Text(errorMsg)}</FieldError>}
+                        {fieldState.invalid && !!fieldState.error && (
+                            <FieldError>{Text(fieldState.error as unknown as string)}</FieldError>
+                        )}
                     </FieldContent>
 
                     <InputGroup>
@@ -52,5 +52,3 @@ const TextField = ({ name, label, description, className, required, ...props }: 
         />
     );
 };
-
-export default TextField;

@@ -1,21 +1,19 @@
+'use client';
+
 import { Field, FieldContent, FieldError, FieldLabel } from 'libraries/shared/shadcn/ui/field';
 import type { Select } from 'libraries/shared/shadcn/ui/select';
-import { useJFormContext } from 'libraries/src/Form/Form';
-import type { SelectFieldProps } from 'libraries/src/Form/FormField.types';
+import type { SelectFieldProps } from 'libraries/src/Form';
 import HTMLHelper from 'libraries/src/HTML/HTMLHelper';
 import { useTranslations } from 'next-intl';
 import type { ComponentProps } from 'react';
 
 import { Controller, useFormContext } from 'react-hook-form';
 
-const SelectField = (props: SelectFieldProps) => {
+export const SelectField = (props: SelectFieldProps) => {
     const { name, label, items, className, labelClassName, onChange } = props;
 
     const { control } = useFormContext();
     const Text = useTranslations();
-
-    const { getFieldError } = useJFormContext();
-    const errorMsg = getFieldError(name);
 
     return (
         <Controller
@@ -35,12 +33,12 @@ const SelectField = (props: SelectFieldProps) => {
                                     {Text(label)}
                                 </FieldLabel>
                             )}
-                            {!!errorMsg && <FieldError>{Text(errorMsg)}</FieldError>}
+                            {!!fieldState.error && <FieldError>{Text(fieldState.error as unknown as string)}</FieldError>}
                         </FieldContent>
 
                         <HTMLHelper.Select
                             name={name}
-                            value={field.value}
+                            defaultValue={field.value}
                             invalid={fieldState.invalid}
                             items={items}
                             onChange={handleChange}
@@ -52,5 +50,3 @@ const SelectField = (props: SelectFieldProps) => {
         />
     );
 };
-
-export default SelectField;

@@ -10,7 +10,7 @@ import {
 import JIcon from 'libraries/shared/components/Icon';
 import JText from 'libraries/shared/components/Text';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from 'libraries/shared/shadcn/ui/card';
-import FormField from 'libraries/src/Form/FormField';
+import { FormField } from 'libraries/src/Form';
 import { Activity } from 'react';
 
 export default async ({ searchParams }: PageProps<'/installation/setup'>) => {
